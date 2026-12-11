@@ -291,23 +291,23 @@
 
         <!-- العرض الرئيسي: شبكة القوائم -->
         <main id="listsView" class="flex-1 px-5 pt-5 space-y-4">
-            <!-- شريط الملخص العلوي (إجمالي المدين والدائن) -->
+            <!-- شريط الملخص العلوي (إجمالي التزامات عبدالرحمن الغامدي وعبدالرحمن باطوق) -->
             <div id="globalSummaryBar" class="grid grid-cols-2 gap-3">
-                <!-- بطاقة إجمالي المدين (-) -->
+                <!-- بطاقة إجمالي التزامات عبدالرحمن الغامدي (-) -->
                 <div class="rounded-3xl p-4 bg-white dark:bg-slate-900 border border-rose-200/80 dark:border-rose-900/50 shadow-sm space-y-1.5">
                     <div class="flex items-center justify-between gap-1">
-                        <span class="text-[11px] font-extrabold text-rose-600 dark:text-rose-400">إجمالي المدين (-)</span>
-                        <span id="summaryDebitCount" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400">0 قوائم</span>
+                        <span class="text-[11px] font-extrabold text-rose-600 dark:text-rose-400 leading-tight">إلتزامات عبدالرحمن الغامدي (-)</span>
+                        <span id="summaryDebitCount" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400 shrink-0">0 قوائم</span>
                     </div>
                     <div id="summaryDebitRemaining" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white truncate" dir="ltr">0 ر.س</div>
                     <div id="summaryDebitSub" class="text-[10px] text-slate-400 truncate">من أصل 0 ر.س</div>
                 </div>
 
-                <!-- بطاقة إجمالي الدائن (+) -->
+                <!-- بطاقة إجمالي التزامات عبدالرحمن باطوق (+) -->
                 <div class="rounded-3xl p-4 bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-900/50 shadow-sm space-y-1.5">
                     <div class="flex items-center justify-between gap-1">
-                        <span class="text-[11px] font-extrabold text-emerald-600 dark:text-emerald-400">إجمالي الدائن (+)</span>
-                        <span id="summaryCreditCount" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400">0 قوائم</span>
+                        <span class="text-[11px] font-extrabold text-emerald-600 dark:text-emerald-400 leading-tight">إلتزامات عبدالرحمن باطوق (+)</span>
+                        <span id="summaryCreditCount" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400 shrink-0">0 قوائم</span>
                     </div>
                     <div id="summaryCreditTotal" class="text-base sm:text-lg font-extrabold text-emerald-600 dark:text-emerald-400 truncate" dir="ltr">+0 ر.س</div>
                     <div id="summaryCreditSub" class="text-[10px] text-slate-400 truncate">إجمالي الأرصدة المتراكمة</div>
@@ -333,10 +333,10 @@
                         الكل
                     </button>
                     <button type="button" onclick="setListFilter('budget')" id="filterBtn_budget" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-rose-600 dark:text-rose-400 border border-rose-200/80 dark:border-rose-900/50 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-all whitespace-nowrap">
-                        مدين (-)
+                        إلتزامات عبدالرحمن الغامدي (-)
                     </button>
                     <button type="button" onclick="setListFilter('open')" id="filterBtn_open" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-900/50 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 transition-all whitespace-nowrap">
-                        دائن (+)
+                        إلتزامات عبدالرحمن باطوق (+)
                     </button>
                 </div>
             </div>
@@ -392,6 +392,19 @@
                             <span class="text-[11px] font-bold text-slate-400 absolute right-3.5 pointer-events-none">التاريخ:</span>
                             <input type="date" id="entryDate" required
                                 class="w-full pr-14 pl-3.5 py-2.5 rounded-2xl bg-slate-100/80 dark:bg-slate-800/80 border border-transparent focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-950 text-xs font-bold outline-none transition-all text-left" dir="ltr">
+                        </div>
+                    </div>
+                    <!-- مربع نصي اختياري واسع لنسخ الرسالة النصية -->
+                    <div class="col-span-12">
+                        <div class="relative rounded-2xl bg-slate-100/80 dark:bg-slate-800/80 border border-transparent focus-within:border-indigo-500 focus-within:bg-white dark:focus-within:bg-slate-950 transition-all">
+                            <textarea id="entryCopyMessage" rows="3" placeholder="رسالة نصية اختيارية لنسخها أو حفظها مع العملية..."
+                                class="w-full p-3.5 pb-10 bg-transparent text-sm leading-relaxed outline-none resize-y min-h-[84px]"></textarea>
+                            <button type="button" onclick="copyEntryMessageText()" class="absolute bottom-2.5 left-2.5 px-3 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/70 dark:hover:bg-indigo-900/70 text-indigo-600 dark:text-indigo-400 text-xs font-bold transition-colors flex items-center gap-1.5" title="نسخ الرسالة النصية">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                </svg>
+                                <span>نسخ الرسالة</span>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -582,20 +595,20 @@
                 <div>
                     <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">نوع القائمة</label>
                     <div class="grid grid-cols-2 gap-2.5">
-                        <!-- خيار 1: قائمة مدين (بالسالب / ميزانية) -->
+                        <!-- خيار 1: إلتزامات عبدالرحمن الغامدي (بالسالب / ميزانية) -->
                         <label class="cursor-pointer">
                             <input type="radio" name="listType" value="budget" checked onchange="toggleBudgetField()" class="peer sr-only">
                             <div class="p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 peer-checked:border-rose-500 peer-checked:bg-rose-50/60 dark:peer-checked:bg-rose-950/30 transition-all text-center space-y-1">
-                                <div class="text-rose-600 dark:text-rose-400 font-extrabold text-sm">مدين (-)</div>
+                                <div class="text-rose-600 dark:text-rose-400 font-extrabold text-xs leading-snug">إلتزامات عبدالرحمن الغامدي (-)</div>
                                 <div class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight">ميزانية محددة ويُخصم منها</div>
                             </div>
                         </label>
 
-                        <!-- خيار 2: قائمة دائن (بالموجب / مفتوحة) -->
+                        <!-- خيار 2: إلتزامات عبدالرحمن باطوق (بالموجب / مفتوحة) -->
                         <label class="cursor-pointer">
                             <input type="radio" name="listType" value="open" onchange="toggleBudgetField()" class="peer sr-only">
                             <div class="p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 peer-checked:border-emerald-500 peer-checked:bg-emerald-50/60 dark:peer-checked:bg-emerald-950/30 transition-all text-center space-y-1">
-                                <div class="text-emerald-600 dark:text-emerald-400 font-extrabold text-sm">دائن (+)</div>
+                                <div class="text-emerald-600 dark:text-emerald-400 font-extrabold text-xs leading-snug">إلتزامات عبدالرحمن باطوق (+)</div>
                                 <div class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight">مفتوحة بدون بدجت وتجمع المبالغ</div>
                             </div>
                         </label>
@@ -670,7 +683,7 @@
                         <label class="cursor-pointer">
                             <input type="radio" name="editListType" value="budget" onchange="toggleEditBudgetField()" class="peer sr-only">
                             <div class="p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 peer-checked:border-rose-500 peer-checked:bg-rose-50/60 dark:peer-checked:bg-rose-950/30 transition-all text-center space-y-1">
-                                <div class="text-rose-600 dark:text-rose-400 font-extrabold text-sm">مدين (-)</div>
+                                <div class="text-rose-600 dark:text-rose-400 font-extrabold text-xs leading-snug">إلتزامات عبدالرحمن الغامدي (-)</div>
                                 <div class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight">ميزانية محددة ويُخصم منها</div>
                             </div>
                         </label>
@@ -678,7 +691,7 @@
                         <label class="cursor-pointer">
                             <input type="radio" name="editListType" value="open" onchange="toggleEditBudgetField()" class="peer sr-only">
                             <div class="p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 peer-checked:border-emerald-500 peer-checked:bg-emerald-50/60 dark:peer-checked:bg-emerald-950/30 transition-all text-center space-y-1">
-                                <div class="text-emerald-600 dark:text-emerald-400 font-extrabold text-sm">دائن (+)</div>
+                                <div class="text-emerald-600 dark:text-emerald-400 font-extrabold text-xs leading-snug">إلتزامات عبدالرحمن باطوق (+)</div>
                                 <div class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight">مفتوحة بدون بدجت وتجمع المبالغ</div>
                             </div>
                         </label>
@@ -733,6 +746,12 @@
                     <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">تاريخ العملية</label>
                     <input type="date" id="editEntryDateInput" required
                         class="w-full px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-950 text-sm font-bold outline-none transition-all text-center" dir="ltr">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">الرسالة النصية المرفقة (اختياري)</label>
+                    <textarea id="editEntryMessageInput" rows="3" placeholder="رسالة نصية اختيارية..."
+                        class="w-full p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-950 text-sm leading-relaxed outline-none transition-all resize-y"></textarea>
                 </div>
 
                 <div class="pt-2 flex gap-2.5">
@@ -828,6 +847,63 @@
         const db = getFirestore(firebaseApp);
         const listsCollectionRef = collection(db, 'doyoon_lists');
         const settingsDocRef = doc(db, 'doyoon_settings', 'security');
+
+        // دالة نسخ الرسالة النصية الاختيارية من مربع تسجيل مبلغ جديد
+        function copyEntryMessageText() {
+            const input = document.getElementById('entryCopyMessage');
+            const text = input ? input.value.trim() : '';
+            if (!text) {
+                showToast('اكتب رسالة نصية أولاً لنسخها');
+                return;
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast('تم نسخ الرسالة النصية');
+                }).catch(() => {
+                    fallbackCopyText(text);
+                });
+            } else {
+                fallbackCopyText(text);
+            }
+        }
+
+        function fallbackCopyText(text) {
+            const tempArea = document.createElement('textarea');
+            tempArea.value = text;
+            tempArea.style.position = 'fixed';
+            tempArea.style.opacity = '0';
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('تم نسخ الرسالة النصية');
+            } catch (err) {
+                showToast('تعذر نسخ النص');
+            }
+            document.body.removeChild(tempArea);
+        }
+
+        // دالة لنسخ رسالة نصية محفوظة داخل عملية معينة من السجل
+        function copySavedEntryMessage(entryId) {
+            if (!currentListId) return;
+            const list = cachedLists.find(l => l.id === currentListId);
+            if (!list) return;
+            const entry = list.entries.find(e => e.id === entryId);
+            const text = entry && entry.copyMessage ? entry.copyMessage.trim() : '';
+            if (!text) {
+                showToast('لا توجد رسالة نصية محفوظة لهذه العملية');
+                return;
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast('تم نسخ الرسالة النصية');
+                }).catch(() => {
+                    fallbackCopyText(text);
+                });
+            } else {
+                fallbackCopyText(text);
+            }
+        }
 
         // ذاكرة محلية حية متزامنة لحظياً مع السحابة
         let cachedLists = [];
@@ -1033,7 +1109,7 @@
                 return { ...list, entries: [] };
             },
 
-            async addTransaction(listId, { amount, note = '', dateStr = '' }) {
+            async addTransaction(listId, { amount, note = '', dateStr = '', copyMessage = '' }) {
                 const list = cachedLists.find(l => l.id === listId);
                 if (!list) return null;
 
@@ -1045,6 +1121,7 @@
                     id: 'ent_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
                     amount: parseFloat(amount),
                     note: note.trim(),
+                    copyMessage: copyMessage.trim(),
                     createdAt: entryDateISO
                 };
 
@@ -1055,7 +1132,7 @@
                 return { ...list, entries: updatedEntries };
             },
 
-            async updateTransaction(listId, entryId, { amount, note = '', dateStr = '' }) {
+            async updateTransaction(listId, entryId, { amount, note = '', dateStr = '', copyMessage = '' }) {
                 const list = cachedLists.find(l => l.id === listId);
                 if (!list) return null;
 
@@ -1065,6 +1142,7 @@
                         ...e,
                         amount: parseFloat(amount),
                         note: note.trim(),
+                        copyMessage: copyMessage.trim(),
                         createdAt: dateStr ? buildISOFromDateInput(dateStr, e.createdAt) : e.createdAt
                     };
                 });
@@ -1145,7 +1223,7 @@
 
                 emptyCreateBtn.classList.remove('hidden');
                 restoreDemoBtn.classList.add('hidden');
-                emptyStateDesc.textContent = 'أنشئ قائمتك الأولى سواء كانت مدين بميزانية محددة (-) أو دائن مفتوحة لتجميع المبالغ (+).';
+                emptyStateDesc.textContent = 'أنشئ قائمتك الأولى سواء كانت إلتزامات عبدالرحمن الغامدي (-) أو إلتزامات عبدالرحمن باطوق (+).';
 
                 if (currentListId === null) {
                     clearAllDataHeaderBtn.classList.remove('hidden');
@@ -1520,7 +1598,7 @@
                             <div class="flex items-start justify-between gap-4">
                                 <div class="space-y-1.5 min-w-0 flex-1">
                                     <div class="flex items-center gap-2 flex-wrap">
-                                        <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold bg-rose-50 text-rose-600 dark:bg-rose-950/70 dark:text-rose-400">مدين (-)</span>
+                                        <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold bg-rose-50 text-rose-600 dark:bg-rose-950/70 dark:text-rose-400">إلتزامات عبدالرحمن الغامدي (-)</span>
                                         <span class="text-[11px] font-medium text-slate-400">${list.entries.length} عمليات</span>
                                     </div>
                                     <h3 class="text-base font-extrabold text-slate-900 dark:text-white leading-snug group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">${escapeHtml(list.name)}</h3>
@@ -1550,7 +1628,7 @@
                             <div class="flex items-center justify-between gap-4">
                                 <div class="space-y-1.5 min-w-0 flex-1">
                                     <div class="flex items-center gap-2 flex-wrap">
-                                        <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold bg-emerald-50 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-400">دائن (+)</span>
+                                        <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold bg-emerald-50 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-400">إلتزامات عبدالرحمن باطوق (+)</span>
                                         <span class="text-[11px] font-medium text-slate-400">${list.entries.length} عمليات • مفتوحة</span>
                                     </div>
                                     <h3 class="text-base font-extrabold text-slate-900 dark:text-white leading-snug group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">${escapeHtml(list.name)}</h3>
@@ -1634,8 +1712,8 @@
 
             document.getElementById('headerTitle').textContent = list.name;
             document.getElementById('headerSubtitle').textContent = list.type === 'budget'
-                ? 'قائمة مدين بميزانية محددة (-)'
-                : 'قائمة دائن مفتوحة (+)';
+                ? 'إلتزامات عبدالرحمن الغامدي (-)'
+                : 'إلتزامات عبدالرحمن باطوق (+)';
 
             const stats = calculateListStats(list);
             const isBudget = list.type === 'budget';
@@ -1645,8 +1723,8 @@
                 const barColor = stats.isOverBudget ? 'bg-rose-600' : 'bg-rose-500';
                 const remainingColor = stats.isOverBudget ? 'text-rose-600 dark:text-rose-400' : 'text-slate-900 dark:text-white';
                 summaryCard.innerHTML = `
-                    <div class="flex items-center justify-between">
-                        <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400">مدين (-)</span>
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400">إلتزامات عبدالرحمن الغامدي (-)</span>
                         <span class="text-xs font-bold text-slate-400">الميزانية الأساسية: ${formatMoney(list.initialBudget)}</span>
                     </div>
                     <div class="grid grid-cols-2 gap-3 pt-1">
@@ -1671,8 +1749,8 @@
                 `;
             } else {
                 summaryCard.innerHTML = `
-                    <div class="flex items-center justify-between">
-                        <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400">دائن (+)</span>
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400">إلتزامات عبدالرحمن باطوق (+)</span>
                         <span class="text-xs font-bold text-slate-400">قائمة مفتوحة بدون سقف</span>
                     </div>
                     <div class="p-4 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/30 flex items-center justify-between">
@@ -1736,9 +1814,10 @@
             const filteredEntries = list.entries.filter(entry => {
                 if (!entriesSearchQuery) return true;
                 const noteMatch = (entry.note || '').toLowerCase().includes(entriesSearchQuery);
+                const msgMatch = (entry.copyMessage || '').toLowerCase().includes(entriesSearchQuery);
                 const amountMatch = String(entry.amount).includes(entriesSearchQuery);
                 const dateMatch = formatDateTime(entry.createdAt).includes(entriesSearchQuery) || toDateInputValue(entry.createdAt).includes(entriesSearchQuery);
-                return noteMatch || amountMatch || dateMatch;
+                return noteMatch || msgMatch || amountMatch || dateMatch;
             });
 
             countEl.textContent = `${filteredEntries.length} من ${list.entries.length} عمليات`;
@@ -1757,6 +1836,19 @@
             container.innerHTML = filteredEntries.map(entry => {
                 const sign = isBudget ? '-' : '+';
                 const amountColor = isBudget ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400';
+                const hasMessage = Boolean(entry.copyMessage && entry.copyMessage.trim());
+                const messageBoxHtml = hasMessage ? `
+                    <div class="mt-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 flex items-start justify-between gap-2.5">
+                        <p class="text-xs text-slate-700 dark:text-slate-300 whitespace-pre-wrap break-words leading-relaxed flex-1">${escapeHtml(entry.copyMessage)}</p>
+                        <button type="button" onclick="copySavedEntryMessage('${entry.id}')" class="shrink-0 px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/70 dark:hover:bg-indigo-900/70 text-indigo-600 dark:text-indigo-400 text-[11px] font-bold transition-colors flex items-center gap-1" title="نسخ الرسالة">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                            </svg>
+                            <span>نسخ</span>
+                        </button>
+                    </div>
+                ` : '';
+
                 const actionsHtml = isEditMode ? `
                     <div class="flex items-center gap-1 mr-2">
                         <button type="button" onclick="openEditEntryModal('${entry.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 transition-colors" title="تعديل العملية">
@@ -1773,15 +1865,18 @@
                 ` : '';
 
                 return `
-                    <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3">
-                        <div class="min-w-0 space-y-0.5">
-                            <div class="text-sm font-bold text-slate-800 dark:text-slate-100 truncate">${escapeHtml(entry.note || 'عملية مالية')}</div>
-                            <div class="text-[11px] text-slate-400">${formatDateTime(entry.createdAt)}</div>
+                    <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="min-w-0 space-y-0.5">
+                                <div class="text-sm font-bold text-slate-800 dark:text-slate-100 truncate">${escapeHtml(entry.note || 'عملية مالية')}</div>
+                                <div class="text-[11px] text-slate-400">${formatDateTime(entry.createdAt)}</div>
+                            </div>
+                            <div class="flex items-center shrink-0">
+                                <span class="text-sm font-extrabold ${amountColor}" dir="ltr">${sign}${formatMoney(entry.amount)}</span>
+                                ${actionsHtml}
+                            </div>
                         </div>
-                        <div class="flex items-center shrink-0">
-                            <span class="text-sm font-extrabold ${amountColor}" dir="ltr">${sign}${formatMoney(entry.amount)}</span>
-                            ${actionsHtml}
-                        </div>
+                        ${messageBoxHtml}
                     </div>
                 `;
             }).join('');
@@ -1939,13 +2034,15 @@
             const amount = document.getElementById('entryAmount').value;
             const note = document.getElementById('entryNote').value;
             const dateStr = document.getElementById('entryDate').value;
+            const copyMessage = document.getElementById('entryCopyMessage').value;
 
-            await DataService.addTransaction(currentListId, { amount, note, dateStr });
+            await DataService.addTransaction(currentListId, { amount, note, dateStr, copyMessage });
             document.getElementById('entryAmount').value = '';
             document.getElementById('entryNote').value = '';
+            document.getElementById('entryCopyMessage').value = '';
             document.getElementById('entryDate').value = getTodayDateInputValue();
             await openListDetail(currentListId);
-            showToast('تم تسجيل العملية');
+            showToast('تم تسجيل العملية والرسالة النصية');
         }
 
         async function openEditEntryModal(entryId) {
@@ -1960,6 +2057,7 @@
             document.getElementById('editEntryAmountInput').value = entry.amount;
             document.getElementById('editEntryNoteInput').value = entry.note || '';
             document.getElementById('editEntryDateInput').value = toDateInputValue(entry.createdAt);
+            document.getElementById('editEntryMessageInput').value = entry.copyMessage || '';
             document.getElementById('editEntryModal').classList.remove('hidden');
         }
 
@@ -1974,8 +2072,9 @@
             const amount = document.getElementById('editEntryAmountInput').value;
             const note = document.getElementById('editEntryNoteInput').value;
             const dateStr = document.getElementById('editEntryDateInput').value;
+            const copyMessage = document.getElementById('editEntryMessageInput').value;
 
-            await DataService.updateTransaction(currentListId, entryId, { amount, note, dateStr });
+            await DataService.updateTransaction(currentListId, entryId, { amount, note, dateStr, copyMessage });
             closeEditEntryModal();
             await openListDetail(currentListId);
             showToast('تم تعديل العملية');
@@ -2054,6 +2153,8 @@
         // ربط الدوال المستدعاة من سمات HTML (onclick / onsubmit / oninput) بنطاق window العام
         Object.assign(window, {
             navigateToHome,
+            copyEntryMessageText,
+            copySavedEntryMessage,
             openChangePinModal,
             closeChangePinModal,
             handleSaveNewPin,
