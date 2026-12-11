@@ -1,0 +1,2106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Doyoon | قوائمي المالية</title>
+
+    <!-- إعدادات أيقونة التطبيق على شاشة الآيفون (Add to Home Screen) ووضع التطبيق المستقل -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Doyoon">
+    <meta name="theme-color" content="#fef9c3">
+    <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="">
+    <link id="appFavicon" rel="icon" type="image/png" href="">
+
+    <!-- توليد أيقونة Doyoon المعتمدة عالية الدقة (512x512) برمجياً عبر Canvas لنظام iOS والمتصفحات -->
+    <script>
+        (function generateDoyoonAppIcon() {
+            const size = 512;
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+
+            const outlineColor = '#3f2e18';
+
+            // خلفية بيضاء دافئة كاملة بدون زوايا شفافة (iOS يقص الزوايا تلقائياً)
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, size, size);
+
+            // الدائرة الصفراء الدافئة في المنتصف
+            ctx.beginPath();
+            ctx.arc(size / 2, size / 2, 206, 0, Math.PI * 2);
+            ctx.fillStyle = '#fde68a';
+            ctx.fill();
+
+            // النقاط الملونة الزخرفية حول الدائرة
+            const dots = [
+                { x: 432, y: 78, r: 24, color: '#fbbf24' },
+                { x: 392, y: 66, r: 6, color: '#fbbf24' },
+                { x: 454, y: 124, r: 10, color: '#f43f5e' },
+                { x: 74, y: 146, r: 11, color: '#f43f5e' },
+                { x: 416, y: 176, r: 5, color: '#ffffff' },
+                { x: 100, y: 266, r: 13, color: '#ffffff' },
+                { x: 80, y: 312, r: 20, color: '#fbbf24' },
+                { x: 114, y: 334, r: 5, color: '#fbbf24' },
+                { x: 128, y: 416, r: 10, color: '#f43f5e' },
+                { x: 414, y: 374, r: 11, color: '#fbbf24' }
+            ];
+            dots.forEach(d => {
+                ctx.beginPath();
+                ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+                ctx.fillStyle = d.color;
+                ctx.fill();
+            });
+
+            // رسم الورقة النقدية الخضراء المائلة بحدود داكنة وحرف D في المنتصف
+            ctx.save();
+            ctx.translate(242, 246);
+            ctx.rotate(-15 * Math.PI / 180);
+
+            const w = 256;
+            const h = 144;
+            const x = -w / 2;
+            const y = -h / 2;
+
+            // طبقة خلفية للورقة (تأثير تعدد الأوراق النقدية)
+            ctx.fillStyle = '#65a30d';
+            ctx.strokeStyle = outlineColor;
+            ctx.lineWidth = 9;
+            ctx.beginPath();
+            ctx.roundRect(x + 16, y + 6, w, h, 22);
+            ctx.fill();
+            ctx.stroke();
+
+            // الورقة النقدية الرئيسية
+            ctx.fillStyle = '#84cc16';
+            ctx.beginPath();
+            ctx.roundRect(x, y, w, h, 22);
+            ctx.fill();
+            ctx.stroke();
+
+            // الإطار الداخلي الفاتح للورقة النقدية
+            ctx.fillStyle = '#a3e635';
+            ctx.beginPath();
+            ctx.roundRect(x + 15, y + 15, w - 30, h - 30, 14);
+            ctx.fill();
+
+            // خطوط زخرفية داخلية للورقة
+            ctx.strokeStyle = outlineColor;
+            ctx.lineWidth = 5.5;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(x + 34, y + 18);
+            ctx.lineTo(x + w - 48, y + 18);
+            ctx.stroke();
+
+            // نقطتان جانبيتان على اليسار واليمين
+            [x + 42, x + w - 42].forEach(cx => {
+                ctx.beginPath();
+                ctx.arc(cx, 0, 10, 0, Math.PI * 2);
+                ctx.fillStyle = '#bef264';
+                ctx.fill();
+                ctx.lineWidth = 5.5;
+                ctx.strokeStyle = outlineColor;
+                ctx.stroke();
+            });
+
+            // حرف D بارز في منتصف الورقة النقدية بحدود داكنة أنيقة
+            ctx.font = '900 84px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.lineJoin = 'round';
+
+            // ظل خفيف لحرف D
+            ctx.fillStyle = outlineColor;
+            ctx.fillText('D', 3, 7);
+
+            // حدود الحرف
+            ctx.lineWidth = 11;
+            ctx.strokeStyle = outlineColor;
+            ctx.strokeText('D', 0, 3);
+
+            // تعبئة الحرف باللون الأبيض الناصع
+            ctx.fillStyle = '#ffffff';
+            ctx.fillText('D', 0, 3);
+
+            ctx.restore();
+
+            // دالة رسم العملات الذهبية في الأسفل
+            function drawCoin(cx, cy, r) {
+                ctx.save();
+                // دائرة خارجية داكنة
+                ctx.beginPath();
+                ctx.arc(cx, cy, r, 0, Math.PI * 2);
+                ctx.fillStyle = '#f59e0b';
+                ctx.fill();
+                ctx.lineWidth = 8;
+                ctx.strokeStyle = outlineColor;
+                ctx.stroke();
+
+                // حلقة داخلية ذهبية فاتحة
+                ctx.beginPath();
+                ctx.arc(cx, cy, r - 11, 0, Math.PI * 2);
+                ctx.fillStyle = '#fcd34d';
+                ctx.fill();
+                ctx.lineWidth = 4.5;
+                ctx.strokeStyle = outlineColor;
+                ctx.stroke();
+
+                // رمز العملة ($) داخل العملة
+                ctx.fillStyle = outlineColor;
+                ctx.font = '900 32px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('$', cx, cy + 2);
+                ctx.restore();
+            }
+
+            // رسم العملتين الذهبيتين المتجاورتين
+            drawCoin(374, 286, 38);
+            drawCoin(314, 318, 38);
+
+            const pngDataUrl = canvas.toDataURL('image/png');
+            const appleIcon = document.getElementById('appleTouchIcon');
+            const favicon = document.getElementById('appFavicon');
+            if (appleIcon) appleIcon.href = pngDataUrl;
+            if (favicon) favicon.href = pngDataUrl;
+        })();
+    </script>
+
+    <!-- تحميل خط Tajawal العصري للغة العربية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes modalPop {
+            from { transform: scale(0.94) translateY(10px); opacity: 0; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        .animate-modal-pop {
+            animation: modalPop 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shake 0.25s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200 selection:bg-indigo-500 selection:text-white">
+
+    <!-- حاوية التطبيق الرئيسية -->
+    <div id="app" class="max-w-xl mx-auto min-h-screen flex flex-col pb-24">
+
+        <!-- الشريط العلوي -->
+        <header class="sticky top-0 z-20 bg-slate-50/85 dark:bg-slate-950/85 backdrop-blur-md border-b border-slate-200/70 dark:border-slate-800/70 px-5 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <button id="backBtn" onclick="navigateToHome()" class="hidden p-2 -mr-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors" aria-label="رجوع">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 id="headerTitle" class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">Doyoon</h1>
+                        <span id="cloudSyncBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-400">
+                            <span id="cloudSyncDot" class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                            <span id="cloudSyncText">جاري الاتصال...</span>
+                        </span>
+                    </div>
+                    <p id="headerSubtitle" class="text-xs text-slate-500 dark:text-slate-400">إدارة الدائن والمدين والميزانيات</p>
+                </div>
+            </div>
+
+            <!-- أزرار التحكم أعلى اليسار -->
+            <div class="flex items-center gap-2">
+                <!-- زر تصفير جميع القوائم من السحابة (يظهر فقط في وضع التعديل بالصفحة الرئيسية) -->
+                <button id="clearAllDataHeaderBtn" onclick="openClearAllModal()" class="hidden p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-rose-600 dark:text-rose-400 shadow-sm hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-all" aria-label="تصفير جميع البيانات" title="مسح جميع القوائم من السحابة">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                    </svg>
+                </button>
+
+                <!-- زر تغيير رمز PIN السحابي (يظهر فقط في وضع التعديل) -->
+                <button id="changePinHeaderBtn" onclick="openChangePinModal()" class="hidden p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-amber-600 dark:text-amber-400 shadow-sm hover:bg-amber-50 dark:hover:bg-amber-950/50 transition-all" aria-label="تغيير رمز القفل" title="تغيير رمز PIN السحابي">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path>
+                    </svg>
+                </button>
+
+                <!-- زر تعديل القائمة الحالية (يظهر فقط داخل تفاصيل القائمة وفي وضع التعديل) -->
+                <button id="headerEditListBtn" onclick="openEditListModal(currentListId)" class="hidden p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm hover:bg-indigo-50 dark:hover:bg-indigo-950/50 transition-all" aria-label="تعديل القائمة" title="تعديل إعدادات القائمة">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                    </svg>
+                </button>
+
+                <!-- زر القفل للتحكم بوضع القراءة فقط / وضع التعديل -->
+                <button id="lockToggleBtn" onclick="handleLockButtonClick()" class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300 shadow-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-all flex items-center gap-1.5" aria-label="حالة القفل">
+                    <!-- أيقونة مغلق (وضع القراءة فقط) -->
+                    <svg id="lockedIcon" class="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                    </svg>
+                    <!-- أيقونة مفتوح (وضع التعديل) -->
+                    <svg id="unlockedIcon" class="w-5 h-5 hidden text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"></path>
+                    </svg>
+                    <span id="lockStatusBadge" class="text-[11px] font-bold text-slate-500 dark:text-slate-400 hidden sm:inline">للقراءة فقط</span>
+                </button>
+
+                <!-- زر تبديل الوضع الليلي/النهاري -->
+                <button onclick="toggleTheme()" class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300 shadow-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-all" aria-label="تبديل المظهر">
+                    <svg id="sunIcon" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    <svg id="moonIcon" class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- العرض الرئيسي: شبكة القوائم -->
+        <main id="listsView" class="flex-1 px-5 pt-5 space-y-4">
+            <!-- شريط الملخص العلوي (إجمالي المدين والدائن) -->
+            <div id="globalSummaryBar" class="grid grid-cols-2 gap-3">
+                <!-- بطاقة إجمالي المدين (-) -->
+                <div class="rounded-3xl p-4 bg-white dark:bg-slate-900 border border-rose-200/80 dark:border-rose-900/50 shadow-sm space-y-1.5">
+                    <div class="flex items-center justify-between gap-1">
+                        <span class="text-[11px] font-extrabold text-rose-600 dark:text-rose-400">إجمالي المدين (-)</span>
+                        <span id="summaryDebitCount" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400">0 قوائم</span>
+                    </div>
+                    <div id="summaryDebitRemaining" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white truncate" dir="ltr">0 ر.س</div>
+                    <div id="summaryDebitSub" class="text-[10px] text-slate-400 truncate">من أصل 0 ر.س</div>
+                </div>
+
+                <!-- بطاقة إجمالي الدائن (+) -->
+                <div class="rounded-3xl p-4 bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-900/50 shadow-sm space-y-1.5">
+                    <div class="flex items-center justify-between gap-1">
+                        <span class="text-[11px] font-extrabold text-emerald-600 dark:text-emerald-400">إجمالي الدائن (+)</span>
+                        <span id="summaryCreditCount" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400">0 قوائم</span>
+                    </div>
+                    <div id="summaryCreditTotal" class="text-base sm:text-lg font-extrabold text-emerald-600 dark:text-emerald-400 truncate" dir="ltr">+0 ر.س</div>
+                    <div id="summaryCreditSub" class="text-[10px] text-slate-400 truncate">إجمالي الأرصدة المتراكمة</div>
+                </div>
+            </div>
+
+            <!-- شريط البحث والفلترة السريعة للقوائم -->
+            <div id="listsSearchFilterBar" class="space-y-2.5">
+                <div class="relative">
+                    <svg class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                    <input type="text" id="listsSearchInput" oninput="handleListSearch(this.value)" placeholder="ابحث عن قائمة بالاسم..."
+                        class="w-full pr-10 pl-9 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 focus:border-indigo-500 text-sm outline-none transition-all shadow-sm">
+                    <button id="clearListsSearchBtn" onclick="clearListSearch()" class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1" aria-label="مسح البحث">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                    <button type="button" onclick="setListFilter('all')" id="filterBtn_all" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition-all whitespace-nowrap">
+                        الكل
+                    </button>
+                    <button type="button" onclick="setListFilter('budget')" id="filterBtn_budget" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-rose-600 dark:text-rose-400 border border-rose-200/80 dark:border-rose-900/50 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-all whitespace-nowrap">
+                        مدين (-)
+                    </button>
+                    <button type="button" onclick="setListFilter('open')" id="filterBtn_open" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-900/50 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 transition-all whitespace-nowrap">
+                        دائن (+)
+                    </button>
+                </div>
+            </div>
+
+            <div id="listsContainer" class="grid grid-cols-1 gap-4 pt-1">
+                <!-- يتم حقن القوائم هنا ديناميكياً -->
+            </div>
+
+            <!-- حالة عدم وجود قوائم -->
+            <div id="emptyState" class="hidden flex-col items-center justify-center text-center py-16 px-4">
+                <div class="w-16 h-16 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-bold text-slate-800 dark:text-slate-200 mb-1">لا توجد قوائم بعد</h3>
+                <p id="emptyStateDesc" class="text-sm text-slate-500 dark:text-slate-400 max-w-xs mb-6">الموقع حالياً في وضع القراءة فقط. اضغط على أيقونة القفل في الأعلى لفتح وضع التعديل وإنشاء قائمة.</p>
+                <div class="flex flex-wrap items-center justify-center gap-2.5">
+                    <button id="emptyCreateBtn" onclick="openCreateModal()" class="hidden px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-md shadow-indigo-500/20 transition-all">
+                        + إنشاء قائمة الآن
+                    </button>
+                    <button id="restoreDemoBtn" onclick="restoreSampleData()" class="hidden px-4 py-2.5 rounded-xl bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300/80 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-semibold text-xs transition-all">
+                        استعادة القوائم التجريبية
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- عرض تفاصيل القائمة المختارة -->
+        <section id="detailView" class="hidden flex-1 px-5 pt-5 space-y-5 animate-modal-pop">
+            <!-- بطاقة ملخص القائمة -->
+            <div id="detailSummaryCard" class="rounded-3xl p-5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+                <!-- يتم تعبئتها ديناميكياً -->
+            </div>
+
+            <!-- نموذج إضافة مبلغ سريع (مخفي في وضع القراءة فقط) -->
+            <form id="addEntryForm" onsubmit="handleAddEntry(event)" class="hidden rounded-3xl p-4 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-slate-500 dark:text-slate-400">تسجيل مبلغ جديد</span>
+                    <span id="entryModeHint" class="text-[11px] font-semibold px-2 py-0.5 rounded-md"></span>
+                </div>
+                <div class="grid grid-cols-12 gap-2.5">
+                    <div class="col-span-5">
+                        <input type="number" id="entryAmount" step="any" min="0.01" required placeholder="المبلغ"
+                            class="w-full px-3.5 py-3 rounded-2xl bg-slate-100/80 dark:bg-slate-800/80 border border-transparent focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-950 text-base font-bold outline-none transition-all text-center">
+                    </div>
+                    <div class="col-span-7">
+                        <input type="text" id="entryNote" placeholder="وصف مختصر (اختياري)"
+                            class="w-full px-3.5 py-3 rounded-2xl bg-slate-100/80 dark:bg-slate-800/80 border border-transparent focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-950 text-sm outline-none transition-all">
+                    </div>
+                    <div class="col-span-12">
+                        <div class="relative flex items-center">
+                            <span class="text-[11px] font-bold text-slate-400 absolute right-3.5 pointer-events-none">التاريخ:</span>
+                            <input type="date" id="entryDate" required
+                                class="w-full pr-14 pl-3.5 py-2.5 rounded-2xl bg-slate-100/80 dark:bg-slate-800/80 border border-transparent focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-950 text-xs font-bold outline-none transition-all text-left" dir="ltr">
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-indigo-500/20 transition-all flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                    <span>إضافة العملية</span>
+                </button>
+            </form>
+
+            <!-- سجل العمليات -->
+            <div class="space-y-2.5">
+                <div class="flex items-center justify-between px-1">
+                    <h3 class="text-sm font-bold text-slate-700 dark:text-slate-300">العمليات المسجلة</h3>
+                    <span id="entriesCount" class="text-xs text-slate-400">0 عمليات</span>
+                </div>
+
+                <!-- شريط البحث الفوري داخل العمليات -->
+                <div id="entriesSearchWrapper" class="relative">
+                    <svg class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                    <input type="text" id="entriesSearchInput" oninput="handleEntriesSearch(this.value)" placeholder="ابحث بالوصف، المبلغ، أو التاريخ..."
+                        class="w-full pr-10 pl-9 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 focus:border-indigo-500 text-xs outline-none transition-all shadow-sm">
+                    <button id="clearEntriesSearchBtn" onclick="clearEntriesSearch()" class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1" aria-label="مسح البحث">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <div id="entriesContainer" class="space-y-2">
+                    <!-- يتم حقن العمليات هنا -->
+                </div>
+            </div>
+
+            <!-- أزرار إدارة القائمة: تصفير العمليات وحذف القائمة (مخفية في وضع القراءة فقط) -->
+            <div id="deleteListWrapper" class="hidden pt-4 pb-6 flex flex-wrap items-center justify-center gap-3">
+                <button onclick="openResetConfirm()" class="text-xs font-semibold text-amber-600 hover:text-amber-700 dark:text-amber-400 px-4 py-2 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 hover:bg-amber-100 dark:hover:bg-amber-950/60 transition-colors flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                    </svg>
+                    <span>تصفير العمليات</span>
+                </button>
+                <button onclick="openDeleteConfirm(currentListId)" class="text-xs font-semibold text-rose-500 hover:text-rose-600 dark:text-rose-400 px-4 py-2 rounded-xl hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                    </svg>
+                    <span>حذف القائمة بالكامل</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- زر عائم لإضافة قائمة جديدة (يظهر في الشاشة الرئيسية فقط عند فتح القفل) -->
+        <div id="fabContainer" class="hidden fixed bottom-6 inset-x-0 max-w-xl mx-auto px-5 pointer-events-none flex justify-end z-20">
+            <button onclick="openCreateModal()" class="pointer-events-auto flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-bold text-sm shadow-lg shadow-indigo-600/30 transition-all">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path>
+                </svg>
+                <span>قائمة جديدة</span>
+            </button>
+        </div>
+
+    </div>
+
+    <!-- نافذة إدخال رمز PIN (4 أرقام) كـ Modal Overlay عائم في منتصف الشاشة -->
+    <div id="pinModal" onclick="handlePinBackdropClick(event)" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div id="pinModalCard" class="bg-white dark:bg-slate-900 w-full max-w-xs rounded-3xl p-6 shadow-2xl border border-slate-200/80 dark:border-slate-800 animate-modal-pop space-y-5 text-center relative">
+            <!-- زر إغلاق واضح (X) في أعلى يسار النافذة المنبثقة -->
+            <button type="button" onclick="closePinModal()" class="absolute top-4 left-4 p-2 rounded-xl bg-slate-100/80 dark:bg-slate-800/80 text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" aria-label="إغلاق">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+
+            <!-- أيقونة القفل العلوية -->
+            <div class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                </svg>
+            </div>
+
+            <div>
+                <h3 class="text-base font-extrabold text-slate-900 dark:text-white">فتح وضع التعديل</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">أدخل رمز PIN المكون من 4 أرقام</p>
+            </div>
+
+            <!-- مؤشر النقاط للأرقام الأربعة -->
+            <div id="pinDotsContainer" dir="ltr" class="flex justify-center gap-3.5 py-1">
+                <div id="pinDot0" class="w-3.5 h-3.5 rounded-full border-2 border-slate-300 dark:border-slate-700 transition-all"></div>
+                <div id="pinDot1" class="w-3.5 h-3.5 rounded-full border-2 border-slate-300 dark:border-slate-700 transition-all"></div>
+                <div id="pinDot2" class="w-3.5 h-3.5 rounded-full border-2 border-slate-300 dark:border-slate-700 transition-all"></div>
+                <div id="pinDot3" class="w-3.5 h-3.5 rounded-full border-2 border-slate-300 dark:border-slate-700 transition-all"></div>
+            </div>
+
+            <!-- رسالة الخطأ -->
+            <p id="pinErrorMsg" class="hidden text-xs font-bold text-rose-500 dark:text-rose-400">الرمز غير صحيح، حاول مرة أخرى</p>
+
+            <!-- لوحة أرقام أنيقة -->
+            <div dir="ltr" class="grid grid-cols-3 gap-2 pt-1">
+                <button type="button" onclick="pressPinDigit('1')" class="py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 text-lg font-extrabold text-slate-800 dark:text-slate-100 transition-all">1</button>
+                <button type="button" onclick="pressPinDigit('2')" class="py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 text-lg font-extrabold text-slate-800 dark:text-slate-100 transition-all">2</button>
+                <button type="button" onclick="pressPinDigit('3')" class="py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 text-lg font-extrabold text-slate-800 dark:text-slate-100 transition-all">3</button>
+                <button type="button" onclick="pressPinDigit('4')" class="py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 text-lg font-extrabold text-slate-800 dark:text-slate-100 transition-all">4</button>
+                <button type="button" onclick="pressPinDigit('5')" class="py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 text-lg font-extrabold text-slate-800 dark:text-slate-100 transition-all">5</button>
+                <button type="button" onclick="pressPinDigit('6')" class="py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 text-lg font-extrabold text-slate-800 dark:text-slate-100 transition-all">6</button>
+                <button type="button" onclick="pressPinDigit('7')" class="py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 text-lg font-extrabold text-slate-800 dark:text-slate-100 transition-all">7</button>
+                <button type="button" onclick="pressPinDigit('8')" class="py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 text-lg font-extrabold text-slate-800 dark:text-slate-100 transition-all">8</button>
+                <button type="button" onclick="pressPinDigit('9')" class="py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 text-lg font-extrabold text-slate-800 dark:text-slate-100 transition-all">9</button>
+                <button type="button" onclick="clearPinInput()" class="py-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 text-xs font-bold text-slate-500 transition-all">مسح</button>
+                <button type="button" onclick="pressPinDigit('0')" class="py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 text-lg font-extrabold text-slate-800 dark:text-slate-100 transition-all">0</button>
+                <button type="button" onclick="backspacePinDigit()" class="py-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 flex items-center justify-center text-slate-500 transition-all" aria-label="حذف رقم">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2M3 12l6.414 6.414a2 2 0 001.414.586H19a2 2 0 002-2V7a2 2 0 00-2-2h-8.172a2 2 0 00-1.414.586L3 12z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة تغيير رمز PIN السحابي (Modal) -->
+    <div id="changePinModal" onclick="if(event.target === this) closeChangePinModal()" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-xs rounded-3xl p-6 shadow-2xl border border-slate-200/80 dark:border-slate-800 animate-modal-pop space-y-5 relative">
+            <button type="button" onclick="closeChangePinModal()" class="absolute top-4 left-4 p-2 rounded-xl bg-slate-100/80 dark:bg-slate-800/80 text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white transition-colors" aria-label="إغلاق">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+
+            <div class="text-center space-y-1.5 pt-1">
+                <div class="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center mx-auto mb-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-base font-extrabold text-slate-900 dark:text-white">تغيير رمز القفل (PIN)</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">يُحفظ الرمز الجديد مباشرة في السحابة</p>
+            </div>
+
+            <form id="changePinForm" onsubmit="handleSaveNewPin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5 text-center">أدخل الرمز الجديد (4 أرقام)</label>
+                    <input type="password" id="newPinInput" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="••••"
+                        class="w-full px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-amber-500 focus:bg-white dark:focus:bg-slate-950 text-xl font-extrabold tracking-[0.6em] outline-none transition-all text-center" dir="ltr">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5 text-center">تأكيد الرمز الجديد</label>
+                    <input type="password" id="confirmNewPinInput" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="••••"
+                        class="w-full px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-amber-500 focus:bg-white dark:focus:bg-slate-950 text-xl font-extrabold tracking-[0.6em] outline-none transition-all text-center" dir="ltr">
+                </div>
+
+                <p id="changePinError" class="hidden text-xs font-bold text-rose-500 text-center"></p>
+
+                <div class="flex gap-2 pt-1">
+                    <button type="button" onclick="closeChangePinModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-xs">
+                        إلغاء
+                    </button>
+                    <button type="submit" class="flex-[2] py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-sm">
+                        حفظ الرمز سحابياً
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة إنشاء قائمة جديدة (Modal) -->
+    <div id="createModal" onclick="if(event.target === this) closeCreateModal()" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border border-slate-200/80 dark:border-slate-800 animate-modal-pop space-y-5">
+            <div class="flex items-center justify-between">
+                <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">إنشاء قائمة جديدة</h2>
+                <button onclick="closeCreateModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="createListForm" onsubmit="handleCreateList(event)" class="space-y-4">
+                <!-- اسم القائمة -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">اسم القائمة</label>
+                    <input type="text" id="listNameInput" required placeholder="مثال: مقاضي الشهر، مصاريف السفر، جمعية..."
+                        class="w-full px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-950 text-sm font-medium outline-none transition-all">
+                </div>
+
+                <!-- نوع القائمة -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">نوع القائمة</label>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <!-- خيار 1: قائمة مدين (بالسالب / ميزانية) -->
+                        <label class="cursor-pointer">
+                            <input type="radio" name="listType" value="budget" checked onchange="toggleBudgetField()" class="peer sr-only">
+                            <div class="p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 peer-checked:border-rose-500 peer-checked:bg-rose-50/60 dark:peer-checked:bg-rose-950/30 transition-all text-center space-y-1">
+                                <div class="text-rose-600 dark:text-rose-400 font-extrabold text-sm">مدين (-)</div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight">ميزانية محددة ويُخصم منها</div>
+                            </div>
+                        </label>
+
+                        <!-- خيار 2: قائمة دائن (بالموجب / مفتوحة) -->
+                        <label class="cursor-pointer">
+                            <input type="radio" name="listType" value="open" onchange="toggleBudgetField()" class="peer sr-only">
+                            <div class="p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 peer-checked:border-emerald-500 peer-checked:bg-emerald-50/60 dark:peer-checked:bg-emerald-950/30 transition-all text-center space-y-1">
+                                <div class="text-emerald-600 dark:text-emerald-400 font-extrabold text-sm">دائن (+)</div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight">مفتوحة بدون بدجت وتجمع المبالغ</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- حقل الميزانية (يظهر فقط عند اختيار قائمة بميزانية) -->
+                <div id="budgetFieldWrapper" class="transition-all">
+                    <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">مبلغ الميزانية الأساسي (ر.س)</label>
+                    <input type="number" id="listBudgetInput" step="any" min="0.01" required placeholder="0.00"
+                        class="w-full px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-rose-500 focus:bg-white dark:focus:bg-slate-950 text-base font-bold outline-none transition-all">
+                </div>
+
+                <div class="pt-2 flex gap-2.5">
+                    <button type="button" onclick="closeCreateModal()" class="flex-1 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-sm hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        إلغاء
+                    </button>
+                    <button type="submit" class="flex-[2] py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-500/20 transition-all">
+                        حفظ القائمة
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة تأكيد حذف القائمة -->
+    <div id="deleteModal" onclick="if(event.target === this) closeDeleteConfirm()" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-sm rounded-3xl p-6 shadow-2xl border border-slate-200/80 dark:border-slate-800 animate-modal-pop text-center space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center mx-auto">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                </svg>
+            </div>
+            <div>
+                <h3 class="text-base font-extrabold text-slate-900 dark:text-white">حذف القائمة؟</h3>
+                <p id="deleteModalDesc" class="text-xs text-slate-500 dark:text-slate-400 mt-1">سيتم حذف القائمة وجميع العمليات المسجلة بداخلها نهائياً.</p>
+            </div>
+            <div class="flex gap-2.5 pt-2">
+                <button onclick="closeDeleteConfirm()" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-xs">
+                    تراجع
+                </button>
+                <button onclick="confirmDeleteList()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-sm">
+                    نعم، احذفها
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة تعديل القائمة (Modal) -->
+    <div id="editListModal" onclick="if(event.target === this) closeEditListModal()" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border border-slate-200/80 dark:border-slate-800 animate-modal-pop space-y-5">
+            <div class="flex items-center justify-between">
+                <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">تعديل إعدادات القائمة</h2>
+                <button onclick="closeEditListModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="editListForm" onsubmit="handleUpdateList(event)" class="space-y-4">
+                <input type="hidden" id="editListIdInput">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">اسم القائمة</label>
+                    <input type="text" id="editListNameInput" required
+                        class="w-full px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-950 text-sm font-medium outline-none transition-all">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">نوع القائمة</label>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="editListType" value="budget" onchange="toggleEditBudgetField()" class="peer sr-only">
+                            <div class="p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 peer-checked:border-rose-500 peer-checked:bg-rose-50/60 dark:peer-checked:bg-rose-950/30 transition-all text-center space-y-1">
+                                <div class="text-rose-600 dark:text-rose-400 font-extrabold text-sm">مدين (-)</div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight">ميزانية محددة ويُخصم منها</div>
+                            </div>
+                        </label>
+
+                        <label class="cursor-pointer">
+                            <input type="radio" name="editListType" value="open" onchange="toggleEditBudgetField()" class="peer sr-only">
+                            <div class="p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 peer-checked:border-emerald-500 peer-checked:bg-emerald-50/60 dark:peer-checked:bg-emerald-950/30 transition-all text-center space-y-1">
+                                <div class="text-emerald-600 dark:text-emerald-400 font-extrabold text-sm">دائن (+)</div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight">مفتوحة بدون بدجت وتجمع المبالغ</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="editBudgetFieldWrapper" class="transition-all">
+                    <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">سقف الميزانية الأساسي (ر.س)</label>
+                    <input type="number" id="editListBudgetInput" step="any" min="0.01" placeholder="0.00"
+                        class="w-full px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-rose-500 focus:bg-white dark:focus:bg-slate-950 text-base font-bold outline-none transition-all">
+                </div>
+
+                <div class="pt-2 flex gap-2.5">
+                    <button type="button" onclick="closeEditListModal()" class="flex-1 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-sm hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        إلغاء
+                    </button>
+                    <button type="submit" class="flex-[2] py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-500/20 transition-all">
+                        حفظ التعديلات
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة تعديل عملية مالية (Modal) -->
+    <div id="editEntryModal" onclick="if(event.target === this) closeEditEntryModal()" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border border-slate-200/80 dark:border-slate-800 animate-modal-pop space-y-5">
+            <div class="flex items-center justify-between">
+                <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">تعديل العملية</h2>
+                <button onclick="closeEditEntryModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="editEntryForm" onsubmit="handleUpdateEntry(event)" class="space-y-4">
+                <input type="hidden" id="editEntryIdInput">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">المبلغ (ر.س)</label>
+                    <input type="number" id="editEntryAmountInput" step="any" min="0.01" required
+                        class="w-full px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-950 text-base font-bold outline-none transition-all text-center">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">الوصف / الملاحظة</label>
+                    <input type="text" id="editEntryNoteInput" placeholder="وصف مختصر (اختياري)"
+                        class="w-full px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-950 text-sm outline-none transition-all">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">تاريخ العملية</label>
+                    <input type="date" id="editEntryDateInput" required
+                        class="w-full px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-950 text-sm font-bold outline-none transition-all text-center" dir="ltr">
+                </div>
+
+                <div class="pt-2 flex gap-2.5">
+                    <button type="button" onclick="closeEditEntryModal()" class="flex-1 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-sm hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        إلغاء
+                    </button>
+                    <button type="submit" class="flex-[2] py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-500/20 transition-all">
+                        حفظ التعديلات
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة تأكيد تصفير العمليات (Reset) -->
+    <div id="resetModal" onclick="if(event.target === this) closeResetConfirm()" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-sm rounded-3xl p-6 shadow-2xl border border-slate-200/80 dark:border-slate-800 animate-modal-pop text-center space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center mx-auto">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                </svg>
+            </div>
+            <div>
+                <h3 class="text-base font-extrabold text-slate-900 dark:text-white">تصفير عمليات القائمة؟</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">سيتم مسح جميع العمليات المسجلة داخل هذه القائمة، مع الإبقاء على القائمة وإعدادات ميزانيتها كما هي لبداية جديدة.</p>
+            </div>
+            <div class="flex gap-2.5 pt-2">
+                <button onclick="closeResetConfirm()" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-xs">
+                    تراجع
+                </button>
+                <button onclick="confirmResetList()" class="flex-1 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-sm">
+                    نعم، صفّر العمليات
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة تأكيد مسح جميع القوائم والبيانات من السحابة -->
+    <div id="clearAllModal" onclick="if(event.target === this) closeClearAllModal()" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-sm rounded-3xl p-6 shadow-2xl border border-slate-200/80 dark:border-slate-800 animate-modal-pop text-center space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center mx-auto">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                </svg>
+            </div>
+            <div>
+                <h3 class="text-base font-extrabold text-slate-900 dark:text-white">تصفير جميع بيانات الموقع؟</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">سيتم حذف جميع القوائم والعمليات المخزنة في السحابة نهائياً ليبدأ الموقع نظيفاً من الصفر (مع الإبقاء على رمز القفل السحابي).</p>
+            </div>
+            <div class="flex gap-2.5 pt-2">
+                <button onclick="closeClearAllModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-xs">
+                    تراجع
+                </button>
+                <button onclick="confirmClearAllData()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-sm">
+                    نعم، صفّر الكل
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- إشعار منبثق صغير (Toast) -->
+    <div id="toast" class="fixed top-20 inset-x-0 mx-auto w-fit max-w-[90vw] z-50 px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold shadow-lg opacity-0 pointer-events-none transition-all duration-200 transform -translate-y-2">
+        <span id="toastMessage">تم الحفظ</span>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import {
+            getFirestore,
+            collection,
+            doc,
+            setDoc,
+            updateDoc,
+            deleteDoc,
+            onSnapshot
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        /**
+         * ============================================================================
+         * إعدادات الربط السحابي (Firebase Firestore) لتطبيق Doyoon
+         * ============================================================================
+         */
+        const firebaseConfig = {
+            apiKey: "AIzaSyB-VEmquORd7imlDqVbsjeGZqUmLmu9c_Q",
+            authDomain: "doyoon-app.firebaseapp.com",
+            projectId: "doyoon-app",
+            storageBucket: "doyoon-app.firebasestorage.app",
+            messagingSenderId: "404997625954",
+            appId: "1:404997625954:web:3a453d6e3f3daa60fb993b"
+        };
+
+        const firebaseApp = initializeApp(firebaseConfig);
+        const db = getFirestore(firebaseApp);
+        const listsCollectionRef = collection(db, 'doyoon_lists');
+        const settingsDocRef = doc(db, 'doyoon_settings', 'security');
+
+        // ذاكرة محلية حية متزامنة لحظياً مع السحابة
+        let cachedLists = [];
+        let isInitialSyncDone = false;
+        let cloudPinHash = null;
+        let isPinLoadedFromCloud = false;
+
+        // دالة تشفير SHA-256 لعدم تخزين أو مقارنة الرمز كنص مكشوف
+        async function hashPinCode(pin) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode('doyoon_salt_' + pin);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            return Array.from(new Uint8Array(hashBuffer))
+                .map(b => b.toString(16).padStart(2, '0'))
+                .join('');
+        }
+
+        function setCloudStatus(state) {
+            const dot = document.getElementById('cloudSyncDot');
+            const text = document.getElementById('cloudSyncText');
+            if (!dot || !text) return;
+
+            if (state === 'connected') {
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500';
+                text.textContent = 'متصل بالسحابة';
+            } else if (state === 'error') {
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-rose-500';
+                text.textContent = 'خطأ في الاتصال';
+            } else {
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse';
+                text.textContent = 'جاري المزامنة...';
+            }
+        }
+
+        // توليد بيانات تجريبية واقعية عند أول تشغيل لقاعدة البيانات
+        function getDefaultSampleLists() {
+            const now = Date.now();
+            const hour = 3600 * 1000;
+            const day = 24 * hour;
+
+            return [
+                {
+                    id: 'lst_demo_1',
+                    name: 'مقاضي البيت الشهرية',
+                    type: 'budget', // مدين (بالسالب)
+                    initialBudget: 2500,
+                    createdAt: new Date(now - 5 * day).toISOString(),
+                    entries: [
+                        { id: 'ent_d1_1', amount: 640, note: 'سوبرماركت الدانوب', createdAt: new Date(now - 1 * day).toISOString() },
+                        { id: 'ent_d1_2', amount: 420, note: 'لحوم ودواجن طازجة', createdAt: new Date(now - 2 * day).toISOString() },
+                        { id: 'ent_d1_3', amount: 185, note: 'خضار وفواكه', createdAt: new Date(now - 4 * day).toISOString() }
+                    ]
+                },
+                {
+                    id: 'lst_demo_2',
+                    name: 'صندوق الادخار والطوارئ',
+                    type: 'open', // دائن (بالموجب)
+                    initialBudget: 0,
+                    createdAt: new Date(now - 10 * day).toISOString(),
+                    entries: [
+                        { id: 'ent_d2_1', amount: 1500, note: 'استقطاع الراتب الشهري', createdAt: new Date(now - 2 * day).toISOString() },
+                        { id: 'ent_d2_2', amount: 850, note: 'مكافأة عمل إضافي', createdAt: new Date(now - 6 * day).toISOString() },
+                        { id: 'ent_d2_3', amount: 400, note: 'فائض ميزانية الشهر الماضي', createdAt: new Date(now - 9 * day).toISOString() }
+                    ]
+                },
+                {
+                    id: 'lst_demo_3',
+                    name: 'ميزانية البنزين والسيارة',
+                    type: 'budget', // مدين (بالسالب)
+                    initialBudget: 600,
+                    createdAt: new Date(now - 7 * day).toISOString(),
+                    entries: [
+                        { id: 'ent_d3_1', amount: 135, note: 'محطة الدريس - بنزين 95', createdAt: new Date(now - 6 * hour).toISOString() },
+                        { id: 'ent_d3_2', amount: 60, note: 'غسيل وتلميع السيارة', createdAt: new Date(now - 3 * day).toISOString() }
+                    ]
+                },
+                {
+                    id: 'lst_demo_4',
+                    name: 'مستحقات وعوائد إضافية',
+                    type: 'open', // دائن (بالموجب)
+                    initialBudget: 0,
+                    createdAt: new Date(now - 4 * day).toISOString(),
+                    entries: [
+                        { id: 'ent_d4_1', amount: 450, note: 'دفعة عمل حر', createdAt: new Date(now - 12 * hour).toISOString() },
+                        { id: 'ent_d4_2', amount: 180, note: 'استرداد مبلغ', createdAt: new Date(now - 2 * day).toISOString() }
+                    ]
+                }
+            ];
+        }
+
+        const DataService = {
+            startRealtimeSync() {
+                // مزامنة رمز القفل السحابي بشكل لحظي
+                onSnapshot(
+                    settingsDocRef,
+                    (docSnap) => {
+                        if (docSnap.exists() && docSnap.data().pinHash) {
+                            cloudPinHash = docSnap.data().pinHash;
+                        } else {
+                            cloudPinHash = null;
+                        }
+                        isPinLoadedFromCloud = true;
+                    },
+                    (error) => {
+                        console.error('Security settings sync error:', error);
+                    }
+                );
+
+                onSnapshot(
+                    listsCollectionRef,
+                    async (snapshot) => {
+                        setCloudStatus('connected');
+                        const items = [];
+                        snapshot.forEach((docSnap) => {
+                            const data = docSnap.data();
+                            items.push({
+                                id: docSnap.id,
+                                name: data.name || 'قائمة بدون اسم',
+                                type: data.type || 'budget',
+                                initialBudget: Number(data.initialBudget || 0),
+                                entries: Array.isArray(data.entries) ? data.entries : [],
+                                createdAt: data.createdAt || new Date().toISOString()
+                            });
+                        });
+
+                        // فرز القوائم من الأحدث إلى الأقدم
+                        items.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+                        cachedLists = items;
+                        isInitialSyncDone = true;
+
+                        if (currentListId) {
+                            await openListDetail(currentListId);
+                        } else {
+                            await renderListsView();
+                        }
+                    },
+                    (error) => {
+                        console.error('Firestore sync error:', error);
+                        setCloudStatus('error');
+                        showToast('تعذر الاتصال بقاعدة البيانات السحابية');
+                    }
+                );
+            },
+
+            async clearAllLists() {
+                const ids = cachedLists.map(l => l.id);
+                for (const id of ids) {
+                    await deleteDoc(doc(db, 'doyoon_lists', id));
+                }
+            },
+
+            async resetToSamples() {
+                try {
+                    const samples = getDefaultSampleLists();
+                    for (const sample of samples) {
+                        await setDoc(doc(db, 'doyoon_lists', sample.id), sample);
+                    }
+                } catch (e) {
+                    console.error('Error seeding sample lists to Firestore:', e);
+                }
+            },
+
+            async getLists() {
+                return cachedLists;
+            },
+
+            async createList({ name, type, initialBudget = 0 }) {
+                const newId = 'lst_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6);
+                const newList = {
+                    id: newId,
+                    name: name.trim(),
+                    type: type, // 'budget' (بالسالب) | 'open' (بالموجب)
+                    initialBudget: type === 'budget' ? parseFloat(initialBudget) : 0,
+                    entries: [],
+                    createdAt: new Date().toISOString()
+                };
+                await setDoc(doc(db, 'doyoon_lists', newId), newList);
+                return newList;
+            },
+
+            async deleteList(listId) {
+                await deleteDoc(doc(db, 'doyoon_lists', listId));
+            },
+
+            async updateList(listId, { name, type, initialBudget = 0 }) {
+                const list = cachedLists.find(l => l.id === listId);
+                if (!list) return null;
+
+                const updatedFields = {
+                    name: name.trim(),
+                    type: type,
+                    initialBudget: type === 'budget' ? parseFloat(initialBudget) : 0
+                };
+                await updateDoc(doc(db, 'doyoon_lists', listId), updatedFields);
+                return { ...list, ...updatedFields };
+            },
+
+            async resetListEntries(listId) {
+                const list = cachedLists.find(l => l.id === listId);
+                if (!list) return null;
+
+                await updateDoc(doc(db, 'doyoon_lists', listId), { entries: [] });
+                return { ...list, entries: [] };
+            },
+
+            async addTransaction(listId, { amount, note = '', dateStr = '' }) {
+                const list = cachedLists.find(l => l.id === listId);
+                if (!list) return null;
+
+                const entryDateISO = dateStr
+                    ? buildISOFromDateInput(dateStr)
+                    : new Date().toISOString();
+
+                const newEntry = {
+                    id: 'ent_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
+                    amount: parseFloat(amount),
+                    note: note.trim(),
+                    createdAt: entryDateISO
+                };
+
+                const updatedEntries = [newEntry, ...list.entries];
+                updatedEntries.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+                await updateDoc(doc(db, 'doyoon_lists', listId), { entries: updatedEntries });
+                return { ...list, entries: updatedEntries };
+            },
+
+            async updateTransaction(listId, entryId, { amount, note = '', dateStr = '' }) {
+                const list = cachedLists.find(l => l.id === listId);
+                if (!list) return null;
+
+                const updatedEntries = list.entries.map(e => {
+                    if (e.id !== entryId) return e;
+                    return {
+                        ...e,
+                        amount: parseFloat(amount),
+                        note: note.trim(),
+                        createdAt: dateStr ? buildISOFromDateInput(dateStr, e.createdAt) : e.createdAt
+                    };
+                });
+
+                updatedEntries.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+                await updateDoc(doc(db, 'doyoon_lists', listId), { entries: updatedEntries });
+                return { ...list, entries: updatedEntries };
+            },
+
+            async deleteTransaction(listId, entryId) {
+                const list = cachedLists.find(l => l.id === listId);
+                if (!list) return null;
+
+                const updatedEntries = list.entries.filter(e => e.id !== entryId);
+                await updateDoc(doc(db, 'doyoon_lists', listId), { entries: updatedEntries });
+                return { ...list, entries: updatedEntries };
+            }
+        };
+
+        /**
+         * ============================================================================
+         * حالة التطبيق (App State) والتحكم بالقفل والبحث والفلترة
+         * ============================================================================
+         */
+        let isEditMode = false; // يفتح افتراضياً في وضع القراءة فقط
+        let enteredPin = '';
+        let currentListId = null;
+        let pendingDeleteListId = null;
+        let listSearchQuery = '';
+        let listTypeFilter = 'all'; // 'all' | 'budget' | 'open'
+        let entriesSearchQuery = '';
+
+        // الحصول على تاريخ اليوم بصيغة YYYY-MM-DD حسب التوقيت المحلي
+        function getTodayDateInputValue() {
+            const now = new Date();
+            const offset = now.getTimezoneOffset();
+            const local = new Date(now.getTime() - offset * 60 * 1000);
+            return local.toISOString().split('T')[0];
+        }
+
+        // تحويل قيمة YYYY-MM-DD إلى صيغة ISO للفرز الزمني الدقيق
+        function toDateInputValue(isoString) {
+            const d = new Date(isoString);
+            if (isNaN(d.getTime())) return getTodayDateInputValue();
+            const offset = d.getTimezoneOffset();
+            const local = new Date(d.getTime() - offset * 60 * 1000);
+            return local.toISOString().split('T')[0];
+        }
+
+        function buildISOFromDateInput(dateStr, fallbackISO = null) {
+            const [y, m, d] = dateStr.split('-').map(Number);
+            const base = fallbackISO ? new Date(fallbackISO) : new Date();
+            base.setFullYear(y, m - 1, d);
+            return base.toISOString();
+        }
+
+        // مزامنة واجهة المستخدم مع حالة القفل
+        function syncEditModeUI() {
+            const lockedIcon = document.getElementById('lockedIcon');
+            const unlockedIcon = document.getElementById('unlockedIcon');
+            const lockStatusBadge = document.getElementById('lockStatusBadge');
+            const clearAllDataHeaderBtn = document.getElementById('clearAllDataHeaderBtn');
+            const changePinHeaderBtn = document.getElementById('changePinHeaderBtn');
+            const headerEditListBtn = document.getElementById('headerEditListBtn');
+            const fabContainer = document.getElementById('fabContainer');
+            const emptyCreateBtn = document.getElementById('emptyCreateBtn');
+            const restoreDemoBtn = document.getElementById('restoreDemoBtn');
+            const emptyStateDesc = document.getElementById('emptyStateDesc');
+            const addEntryForm = document.getElementById('addEntryForm');
+            const deleteListWrapper = document.getElementById('deleteListWrapper');
+
+            if (isEditMode) {
+                lockedIcon.classList.add('hidden');
+                unlockedIcon.classList.remove('hidden');
+                lockStatusBadge.textContent = 'وضع التعديل';
+                lockStatusBadge.className = 'text-[11px] font-bold text-emerald-600 dark:text-emerald-400 hidden sm:inline';
+                changePinHeaderBtn.classList.remove('hidden');
+
+                emptyCreateBtn.classList.remove('hidden');
+                restoreDemoBtn.classList.add('hidden');
+                emptyStateDesc.textContent = 'أنشئ قائمتك الأولى سواء كانت مدين بميزانية محددة (-) أو دائن مفتوحة لتجميع المبالغ (+).';
+
+                if (currentListId === null) {
+                    clearAllDataHeaderBtn.classList.remove('hidden');
+                    headerEditListBtn.classList.add('hidden');
+                    fabContainer.classList.remove('hidden');
+                } else {
+                    clearAllDataHeaderBtn.classList.add('hidden');
+                    headerEditListBtn.classList.remove('hidden');
+                    fabContainer.classList.add('hidden');
+                    addEntryForm.classList.remove('hidden');
+                    deleteListWrapper.classList.remove('hidden');
+                }
+            } else {
+                lockedIcon.classList.remove('hidden');
+                unlockedIcon.classList.add('hidden');
+                lockStatusBadge.textContent = 'للقراءة فقط';
+                lockStatusBadge.className = 'text-[11px] font-bold text-slate-500 dark:text-slate-400 hidden sm:inline';
+                clearAllDataHeaderBtn.classList.add('hidden');
+                changePinHeaderBtn.classList.add('hidden');
+
+                headerEditListBtn.classList.add('hidden');
+                fabContainer.classList.add('hidden');
+                emptyCreateBtn.classList.add('hidden');
+                restoreDemoBtn.classList.add('hidden');
+                emptyStateDesc.textContent = 'الموقع حالياً في وضع القراءة فقط. اضغط على أيقونة القفل في الأعلى لفتح وضع التعديل وإنشاء قائمة.';
+                addEntryForm.classList.add('hidden');
+                deleteListWrapper.classList.add('hidden');
+            }
+        }
+
+        // النقر على زر القفل في أعلى اليسار
+        function handleLockButtonClick() {
+            if (isEditMode) {
+                isEditMode = false;
+                syncEditModeUI();
+                if (currentListId) {
+                    openListDetail(currentListId);
+                } else {
+                    renderListsView();
+                }
+                showToast('تم قفل التعديل (وضع القراءة فقط)');
+            } else {
+                openPinModal();
+            }
+        }
+
+        // فتح نافذة PIN العائمة
+        function openPinModal() {
+            if (!isPinLoadedFromCloud) {
+                showToast('جاري التحقق من الاتصال بالسحابة...');
+                return;
+            }
+            enteredPin = '';
+            updatePinDots();
+            const titleEl = document.querySelector('#pinModalCard h3');
+            const subEl = document.querySelector('#pinModalCard p');
+            if (!cloudPinHash) {
+                if (titleEl) titleEl.textContent = 'تعيين رمز PIN لأول مرة';
+                if (subEl) subEl.textContent = 'اختر 4 أرقام لحفظها في السحابة وفتح التعديل';
+            } else {
+                if (titleEl) titleEl.textContent = 'فتح وضع التعديل';
+                if (subEl) subEl.textContent = 'أدخل رمز PIN المكون من 4 أرقام';
+            }
+            document.getElementById('pinErrorMsg').classList.add('hidden');
+            document.getElementById('pinModal').classList.remove('hidden');
+        }
+
+        // إغلاق نافذة PIN
+        function closePinModal() {
+            enteredPin = '';
+            document.getElementById('pinModal').classList.add('hidden');
+        }
+
+        // إغلاق نافذة PIN عند الضغط على الخلفية المعتمة خارج البطاقة
+        function handlePinBackdropClick(event) {
+            if (event.target.id === 'pinModal') {
+                closePinModal();
+            }
+        }
+
+        function pressPinDigit(digit) {
+            if (enteredPin.length >= 4) return;
+            document.getElementById('pinErrorMsg').classList.add('hidden');
+            enteredPin += digit;
+            updatePinDots();
+
+            if (enteredPin.length === 4) {
+                setTimeout(verifyPinCode, 120);
+            }
+        }
+
+        function backspacePinDigit() {
+            if (enteredPin.length > 0) {
+                enteredPin = enteredPin.slice(0, -1);
+                updatePinDots();
+            }
+        }
+
+        function clearPinInput() {
+            enteredPin = '';
+            document.getElementById('pinErrorMsg').classList.add('hidden');
+            updatePinDots();
+        }
+
+        function updatePinDots() {
+            for (let i = 0; i < 4; i++) {
+                const dot = document.getElementById(`pinDot${i}`);
+                if (i < enteredPin.length) {
+                    dot.classList.add('bg-indigo-600', 'border-indigo-600', 'scale-110');
+                    dot.classList.remove('border-slate-300', 'dark:border-slate-700');
+                } else {
+                    dot.classList.remove('bg-indigo-600', 'border-indigo-600', 'scale-110');
+                    dot.classList.add('border-slate-300', 'dark:border-slate-700');
+                }
+            }
+        }
+
+        async function verifyPinCode() {
+            try {
+                const inputHash = await hashPinCode(enteredPin);
+
+                // إذا لم يكن هناك رمز محفوظ في السحابة بعد، يتم تعيين الرمز المدخل وحفظه سحابياً فوراً
+                if (!cloudPinHash) {
+                    await setDoc(settingsDocRef, {
+                        pinHash: inputHash,
+                        updatedAt: new Date().toISOString()
+                    });
+                    cloudPinHash = inputHash;
+                    isEditMode = true;
+                    closePinModal();
+                    syncEditModeUI();
+                    if (currentListId) {
+                        await openListDetail(currentListId);
+                    } else {
+                        await renderListsView();
+                    }
+                    showToast('تم حفظ رمز PIN في السحابة وفتح التعديل');
+                    return;
+                }
+
+                if (inputHash === cloudPinHash) {
+                    isEditMode = true;
+                    closePinModal();
+                    syncEditModeUI();
+                    if (currentListId) {
+                        await openListDetail(currentListId);
+                    } else {
+                        await renderListsView();
+                    }
+                    showToast('تم فتح القفل — وضع التعديل مفعل');
+                } else {
+                    const dotsContainer = document.getElementById('pinDotsContainer');
+                    dotsContainer.classList.remove('animate-shake');
+                    void dotsContainer.offsetWidth;
+                    dotsContainer.classList.add('animate-shake');
+
+                    document.getElementById('pinErrorMsg').classList.remove('hidden');
+                    enteredPin = '';
+                    updatePinDots();
+                }
+            } catch (err) {
+                console.error('PIN verification error:', err);
+                showToast('حدث خطأ أثناء التحقق من الرمز في السحابة');
+                enteredPin = '';
+                updatePinDots();
+            }
+        }
+
+        function openChangePinModal() {
+            if (!isEditMode) return;
+            document.getElementById('changePinForm').reset();
+            document.getElementById('changePinError').classList.add('hidden');
+            document.getElementById('changePinModal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('newPinInput').focus(), 100);
+        }
+
+        function closeChangePinModal() {
+            document.getElementById('changePinModal').classList.add('hidden');
+        }
+
+        async function handleSaveNewPin(e) {
+            e.preventDefault();
+            if (!isEditMode) return;
+            const newPin = document.getElementById('newPinInput').value.trim();
+            const confirmPin = document.getElementById('confirmNewPinInput').value.trim();
+            const errorEl = document.getElementById('changePinError');
+
+            if (!/^[0-9]{4}$/.test(newPin)) {
+                errorEl.textContent = 'يجب أن يتكون الرمز من 4 أرقام فقط';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+            if (newPin !== confirmPin) {
+                errorEl.textContent = 'الرمزان غير متطابقين';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            try {
+                const newHash = await hashPinCode(newPin);
+                await setDoc(settingsDocRef, {
+                    pinHash: newHash,
+                    updatedAt: new Date().toISOString()
+                });
+                cloudPinHash = newHash;
+                closeChangePinModal();
+                showToast('تم تحديث رمز PIN وحفظه في السحابة');
+            } catch (err) {
+                console.error('Failed to update PIN in cloud:', err);
+                errorEl.textContent = 'تعذر الحفظ، تأكد من قواعد Firestore';
+                errorEl.classList.remove('hidden');
+            }
+        }
+
+        function formatMoney(num) {
+            return Number(num).toLocaleString('en-US', {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 2
+            }) + ' ر.س';
+        }
+
+        function formatDateTime(isoString) {
+            const date = new Date(isoString);
+            return date.toLocaleDateString('ar-SA', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+            });
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('opacity-0', '-translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', '-translate-y-2');
+            }, 2400);
+        }
+
+        function calculateListStats(list) {
+            const totalEntries = list.entries.reduce((sum, item) => sum + Number(item.amount), 0);
+            if (list.type === 'budget') {
+                const remaining = list.initialBudget - totalEntries;
+                const percentUsed = list.initialBudget > 0 ? Math.min(100, Math.max(0, (totalEntries / list.initialBudget) * 100)) : 100;
+                return {
+                    totalSpent: totalEntries,
+                    remaining: remaining,
+                    percentUsed: percentUsed,
+                    isOverBudget: remaining < 0
+                };
+            } else {
+                return {
+                    totalAccumulated: totalEntries
+                };
+            }
+        }
+
+        /**
+         * ============================================================================
+         * إدارة العرض والتنقل (UI Rendering & Navigation)
+         * ============================================================================
+         */
+        function handleListSearch(val) {
+            listSearchQuery = val.trim().toLowerCase();
+            const clearBtn = document.getElementById('clearListsSearchBtn');
+            if (listSearchQuery) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+            renderListsView();
+        }
+
+        function clearListSearch() {
+            listSearchQuery = '';
+            document.getElementById('listsSearchInput').value = '';
+            document.getElementById('clearListsSearchBtn').classList.add('hidden');
+            renderListsView();
+        }
+
+        function setListFilter(type) {
+            listTypeFilter = type;
+            const styles = {
+                all: {
+                    active: 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition-all whitespace-nowrap',
+                    inactive: 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all whitespace-nowrap'
+                },
+                budget: {
+                    active: 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-rose-600 text-white shadow-sm shadow-rose-500/20 transition-all whitespace-nowrap',
+                    inactive: 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-rose-600 dark:text-rose-400 border border-rose-200/80 dark:border-rose-900/50 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-all whitespace-nowrap'
+                },
+                open: {
+                    active: 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-sm shadow-emerald-500/20 transition-all whitespace-nowrap',
+                    inactive: 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-900/50 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 transition-all whitespace-nowrap'
+                }
+            };
+            ['all', 'budget', 'open'].forEach(key => {
+                const btn = document.getElementById(`filterBtn_${key}`);
+                btn.className = key === type ? styles[key].active : styles[key].inactive;
+            });
+            renderListsView();
+        }
+
+        async function renderListsView() {
+            const allLists = await DataService.getLists();
+            const container = document.getElementById('listsContainer');
+            const emptyState = document.getElementById('emptyState');
+            const searchFilterBar = document.getElementById('listsSearchFilterBar');
+            const globalSummaryBar = document.getElementById('globalSummaryBar');
+
+            // تحديث بطاقتي شريط الملخص العلوي لإجمالي المدين والدائن
+            updateGlobalSummary(allLists);
+
+            if (allLists.length === 0) {
+                globalSummaryBar.classList.add('hidden');
+                searchFilterBar.classList.add('hidden');
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+                return;
+            }
+
+            globalSummaryBar.classList.remove('hidden');
+            searchFilterBar.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+            emptyState.classList.remove('flex');
+
+            const filteredLists = allLists.filter(list => {
+                const matchesType = listTypeFilter === 'all' || list.type === listTypeFilter;
+                const matchesQuery = !listSearchQuery || list.name.toLowerCase().includes(listSearchQuery);
+                return matchesType && matchesQuery;
+            });
+
+            if (filteredLists.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 px-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                        <p class="text-sm font-bold text-slate-600 dark:text-slate-300">لا توجد قوائم مطابقة لبحثك</p>
+                        <p class="text-xs text-slate-400 mt-1">جرّب تغيير كلمة البحث أو الفلتر المحدد</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filteredLists.map(list => {
+                const stats = calculateListStats(list);
+                const isBudget = list.type === 'budget';
+                const editActionsHtml = isEditMode ? `
+                    <div class="flex items-center gap-1.5 pt-2.5 mt-2.5 border-t border-slate-100 dark:border-slate-800/80 justify-end" onclick="event.stopPropagation()">
+                        <button type="button" onclick="openEditListModal('${list.id}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-slate-500 hover:text-indigo-600 bg-slate-50 dark:bg-slate-800/70 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 transition-colors flex items-center gap-1" title="تعديل القائمة">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                            </svg>
+                            <span>تعديل</span>
+                        </button>
+                        <button type="button" onclick="openDeleteConfirm('${list.id}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-slate-500 hover:text-rose-600 bg-slate-50 dark:bg-slate-800/70 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors flex items-center gap-1" title="حذف القائمة">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                            </svg>
+                            <span>حذف</span>
+                        </button>
+                    </div>
+                ` : '';
+
+                if (isBudget) {
+                    const barColor = stats.isOverBudget ? 'bg-rose-600' : 'bg-rose-500';
+                    const remainingColor = stats.isOverBudget ? 'text-rose-600 dark:text-rose-400' : 'text-slate-900 dark:text-white';
+                    return `
+                        <div onclick="openListDetail('${list.id}')" class="cursor-pointer group relative overflow-hidden rounded-3xl p-5 pr-6 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-rose-300 dark:hover:border-rose-800 shadow-sm hover:shadow-md transition-all">
+                            <span class="absolute inset-y-4 right-0 w-1.5 rounded-l-full bg-rose-500"></span>
+                            <div class="flex items-start justify-between gap-4">
+                                <div class="space-y-1.5 min-w-0 flex-1">
+                                    <div class="flex items-center gap-2 flex-wrap">
+                                        <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold bg-rose-50 text-rose-600 dark:bg-rose-950/70 dark:text-rose-400">مدين (-)</span>
+                                        <span class="text-[11px] font-medium text-slate-400">${list.entries.length} عمليات</span>
+                                    </div>
+                                    <h3 class="text-base font-extrabold text-slate-900 dark:text-white leading-snug group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">${escapeHtml(list.name)}</h3>
+                                </div>
+                                <div class="text-left shrink-0 bg-slate-50/90 dark:bg-slate-800/60 px-3.5 py-2 rounded-2xl">
+                                    <div class="text-[10px] font-bold text-slate-400 mb-0.5">المتبقي</div>
+                                    <div class="text-base font-extrabold ${remainingColor}" dir="ltr">${formatMoney(stats.remaining)}</div>
+                                </div>
+                            </div>
+
+                            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/70 space-y-2">
+                                <div class="flex items-center justify-between text-[11px] font-bold text-slate-400">
+                                    <span>الميزانية: ${formatMoney(list.initialBudget)}</span>
+                                    <span>المصروف: ${Math.round(stats.percentUsed)}%</span>
+                                </div>
+                                <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                                    <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${stats.percentUsed}%"></div>
+                                </div>
+                            </div>
+                            ${editActionsHtml}
+                        </div>
+                    `;
+                } else {
+                    return `
+                        <div onclick="openListDetail('${list.id}')" class="cursor-pointer group relative overflow-hidden rounded-3xl p-5 pr-6 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-emerald-300 dark:hover:border-emerald-800 shadow-sm hover:shadow-md transition-all">
+                            <span class="absolute inset-y-4 right-0 w-1.5 rounded-l-full bg-emerald-500"></span>
+                            <div class="flex items-center justify-between gap-4">
+                                <div class="space-y-1.5 min-w-0 flex-1">
+                                    <div class="flex items-center gap-2 flex-wrap">
+                                        <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold bg-emerald-50 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-400">دائن (+)</span>
+                                        <span class="text-[11px] font-medium text-slate-400">${list.entries.length} عمليات • مفتوحة</span>
+                                    </div>
+                                    <h3 class="text-base font-extrabold text-slate-900 dark:text-white leading-snug group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">${escapeHtml(list.name)}</h3>
+                                </div>
+                                <div class="text-left shrink-0 bg-emerald-50/70 dark:bg-emerald-950/30 px-3.5 py-2 rounded-2xl">
+                                    <div class="text-[10px] font-bold text-emerald-600/80 dark:text-emerald-400/80 mb-0.5">الإجمالي</div>
+                                    <div class="text-base font-extrabold text-emerald-600 dark:text-emerald-400" dir="ltr">+${formatMoney(stats.totalAccumulated)}</div>
+                                </div>
+                            </div>
+                            ${editActionsHtml}
+                        </div>
+                    `;
+                }
+            }).join('');
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // حساب وعرض إجماليات المدين (-) والدائن (+) في أعلى الصفحة الرئيسية
+        function updateGlobalSummary(allLists) {
+            let debitCount = 0;
+            let totalDebitBudget = 0;
+            let totalDebitRemaining = 0;
+
+            let creditCount = 0;
+            let totalCreditAccumulated = 0;
+
+            allLists.forEach(list => {
+                const stats = calculateListStats(list);
+                if (list.type === 'budget') {
+                    debitCount++;
+                    totalDebitBudget += Number(list.initialBudget || 0);
+                    totalDebitRemaining += stats.remaining;
+                } else {
+                    creditCount++;
+                    totalCreditAccumulated += stats.totalAccumulated;
+                }
+            });
+
+            document.getElementById('summaryDebitCount').textContent = `${debitCount} قوائم`;
+            const debitRemainingEl = document.getElementById('summaryDebitRemaining');
+            debitRemainingEl.textContent = formatMoney(totalDebitRemaining);
+            debitRemainingEl.className = totalDebitRemaining < 0
+                ? 'text-base sm:text-lg font-extrabold text-rose-600 dark:text-rose-400 truncate'
+                : 'text-base sm:text-lg font-extrabold text-slate-900 dark:text-white truncate';
+            document.getElementById('summaryDebitSub').textContent = `من أصل ${formatMoney(totalDebitBudget)}`;
+
+            document.getElementById('summaryCreditCount').textContent = `${creditCount} قوائم`;
+            document.getElementById('summaryCreditTotal').textContent = `+${formatMoney(totalCreditAccumulated)}`;
+            const creditOpsCount = allLists
+                .filter(l => l.type === 'open')
+                .reduce((acc, l) => acc + l.entries.length, 0);
+            document.getElementById('summaryCreditSub').textContent = `${creditOpsCount} عمليات مسجلة`;
+        }
+
+        async function openListDetail(listId) {
+            const lists = await DataService.getLists();
+            const list = lists.find(l => l.id === listId);
+            if (!list) {
+                navigateToHome();
+                return;
+            }
+
+            currentListId = listId;
+            entriesSearchQuery = '';
+            const searchInput = document.getElementById('entriesSearchInput');
+            if (searchInput) searchInput.value = '';
+            const clearSearchBtn = document.getElementById('clearEntriesSearchBtn');
+            if (clearSearchBtn) clearSearchBtn.classList.add('hidden');
+
+            document.getElementById('listsView').classList.add('hidden');
+            document.getElementById('detailView').classList.remove('hidden');
+            document.getElementById('backBtn').classList.remove('hidden');
+
+            document.getElementById('headerTitle').textContent = list.name;
+            document.getElementById('headerSubtitle').textContent = list.type === 'budget'
+                ? 'قائمة مدين بميزانية محددة (-)'
+                : 'قائمة دائن مفتوحة (+)';
+
+            const stats = calculateListStats(list);
+            const isBudget = list.type === 'budget';
+            const summaryCard = document.getElementById('detailSummaryCard');
+
+            if (isBudget) {
+                const barColor = stats.isOverBudget ? 'bg-rose-600' : 'bg-rose-500';
+                const remainingColor = stats.isOverBudget ? 'text-rose-600 dark:text-rose-400' : 'text-slate-900 dark:text-white';
+                summaryCard.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400">مدين (-)</span>
+                        <span class="text-xs font-bold text-slate-400">الميزانية الأساسية: ${formatMoney(list.initialBudget)}</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 pt-1">
+                        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60">
+                            <div class="text-[11px] font-bold text-slate-400">المتبقي</div>
+                            <div class="text-xl font-extrabold ${remainingColor} mt-0.5" dir="ltr">${formatMoney(stats.remaining)}</div>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-rose-50/60 dark:bg-rose-950/30">
+                            <div class="text-[11px] font-bold text-rose-500 dark:text-rose-400">إجمالي المصروف</div>
+                            <div class="text-xl font-extrabold text-rose-600 dark:text-rose-400 mt-0.5" dir="ltr">-${formatMoney(stats.totalSpent)}</div>
+                        </div>
+                    </div>
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between text-[11px] font-bold text-slate-400">
+                            <span>نسبة الاستهلاك</span>
+                            <span>${Math.round(stats.percentUsed)}%</span>
+                        </div>
+                        <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                            <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${stats.percentUsed}%"></div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                summaryCard.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400">دائن (+)</span>
+                        <span class="text-xs font-bold text-slate-400">قائمة مفتوحة بدون سقف</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/30 flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-bold text-emerald-700 dark:text-emerald-400">إجمالي الرصيد المتراكم</div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">مجموع العمليات المسجلة</div>
+                        </div>
+                        <div class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400" dir="ltr">+${formatMoney(stats.totalAccumulated)}</div>
+                    </div>
+                `;
+            }
+
+            const entryModeHint = document.getElementById('entryModeHint');
+            if (isBudget) {
+                entryModeHint.textContent = 'سيُخصم من الميزانية (-)';
+                entryModeHint.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400';
+            } else {
+                entryModeHint.textContent = 'سيُضاف للرصيد (+)';
+                entryModeHint.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400';
+            }
+
+            const entryDateEl = document.getElementById('entryDate');
+            if (entryDateEl && !entryDateEl.value) {
+                entryDateEl.value = getTodayDateInputValue();
+            }
+
+            renderEntriesList(list);
+            syncEditModeUI();
+        }
+
+        function handleEntriesSearch(val) {
+            entriesSearchQuery = val.trim().toLowerCase();
+            const clearBtn = document.getElementById('clearEntriesSearchBtn');
+            if (entriesSearchQuery) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+            refreshCurrentListEntries();
+        }
+
+        function clearEntriesSearch() {
+            entriesSearchQuery = '';
+            document.getElementById('entriesSearchInput').value = '';
+            document.getElementById('clearEntriesSearchBtn').classList.add('hidden');
+            refreshCurrentListEntries();
+        }
+
+        async function refreshCurrentListEntries() {
+            if (!currentListId) return;
+            const lists = await DataService.getLists();
+            const list = lists.find(l => l.id === currentListId);
+            if (list) renderEntriesList(list);
+        }
+
+        function renderEntriesList(list) {
+            const container = document.getElementById('entriesContainer');
+            const countEl = document.getElementById('entriesCount');
+            const isBudget = list.type === 'budget';
+
+            const filteredEntries = list.entries.filter(entry => {
+                if (!entriesSearchQuery) return true;
+                const noteMatch = (entry.note || '').toLowerCase().includes(entriesSearchQuery);
+                const amountMatch = String(entry.amount).includes(entriesSearchQuery);
+                const dateMatch = formatDateTime(entry.createdAt).includes(entriesSearchQuery) || toDateInputValue(entry.createdAt).includes(entriesSearchQuery);
+                return noteMatch || amountMatch || dateMatch;
+            });
+
+            countEl.textContent = `${filteredEntries.length} من ${list.entries.length} عمليات`;
+
+            if (filteredEntries.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 px-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                        <p class="text-xs font-bold text-slate-500 dark:text-slate-400">
+                            ${list.entries.length === 0 ? 'لا توجد عمليات مسجلة في هذه القائمة بعد' : 'لا توجد عمليات مطابقة لبحثك'}
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filteredEntries.map(entry => {
+                const sign = isBudget ? '-' : '+';
+                const amountColor = isBudget ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400';
+                const actionsHtml = isEditMode ? `
+                    <div class="flex items-center gap-1 mr-2">
+                        <button type="button" onclick="openEditEntryModal('${entry.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 transition-colors" title="تعديل العملية">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                            </svg>
+                        </button>
+                        <button type="button" onclick="handleDeleteEntry('${entry.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors" title="حذف العملية">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                            </svg>
+                        </button>
+                    </div>
+                ` : '';
+
+                return `
+                    <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3">
+                        <div class="min-w-0 space-y-0.5">
+                            <div class="text-sm font-bold text-slate-800 dark:text-slate-100 truncate">${escapeHtml(entry.note || 'عملية مالية')}</div>
+                            <div class="text-[11px] text-slate-400">${formatDateTime(entry.createdAt)}</div>
+                        </div>
+                        <div class="flex items-center shrink-0">
+                            <span class="text-sm font-extrabold ${amountColor}" dir="ltr">${sign}${formatMoney(entry.amount)}</span>
+                            ${actionsHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function navigateToHome() {
+            currentListId = null;
+            document.getElementById('detailView').classList.add('hidden');
+            document.getElementById('listsView').classList.remove('hidden');
+            document.getElementById('backBtn').classList.add('hidden');
+            document.getElementById('headerTitle').textContent = 'Doyoon';
+            document.getElementById('headerSubtitle').textContent = 'إدارة الدائن والمدين والميزانيات';
+            renderListsView();
+            syncEditModeUI();
+        }
+
+        /**
+         * ============================================================================
+         * إدارة النوافذ المنبثقة (Modals) والإجراءات (CRUD)
+         * ============================================================================
+         */
+        function openCreateModal() {
+            if (!isEditMode) return;
+            document.getElementById('createListForm').reset();
+            toggleBudgetField();
+            document.getElementById('createModal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('listNameInput').focus(), 100);
+        }
+
+        function closeCreateModal() {
+            document.getElementById('createModal').classList.add('hidden');
+        }
+
+        function toggleBudgetField() {
+            const type = document.querySelector('input[name="listType"]:checked').value;
+            const wrapper = document.getElementById('budgetFieldWrapper');
+            const input = document.getElementById('listBudgetInput');
+            if (type === 'budget') {
+                wrapper.classList.remove('hidden');
+                input.required = true;
+            } else {
+                wrapper.classList.add('hidden');
+                input.required = false;
+                input.value = '';
+            }
+        }
+
+        async function handleCreateList(e) {
+            e.preventDefault();
+            if (!isEditMode) return;
+            const name = document.getElementById('listNameInput').value;
+            const type = document.querySelector('input[name="listType"]:checked').value;
+            const initialBudget = document.getElementById('listBudgetInput').value || 0;
+
+            await DataService.createList({ name, type, initialBudget });
+            closeCreateModal();
+            await renderListsView();
+            showToast('تم إنشاء القائمة بنجاح');
+        }
+
+        async function openEditListModal(listId) {
+            if (!isEditMode || !listId) return;
+            const lists = await DataService.getLists();
+            const list = lists.find(l => l.id === listId);
+            if (!list) return;
+
+            document.getElementById('editListIdInput').value = list.id;
+            document.getElementById('editListNameInput').value = list.name;
+            const radio = document.querySelector(`input[name="editListType"][value="${list.type}"]`);
+            if (radio) radio.checked = true;
+            document.getElementById('editListBudgetInput').value = list.type === 'budget' ? list.initialBudget : '';
+            toggleEditBudgetField();
+            document.getElementById('editListModal').classList.remove('hidden');
+        }
+
+        function closeEditListModal() {
+            document.getElementById('editListModal').classList.add('hidden');
+        }
+
+        function toggleEditBudgetField() {
+            const type = document.querySelector('input[name="editListType"]:checked').value;
+            const wrapper = document.getElementById('editBudgetFieldWrapper');
+            const input = document.getElementById('editListBudgetInput');
+            if (type === 'budget') {
+                wrapper.classList.remove('hidden');
+                input.required = true;
+            } else {
+                wrapper.classList.add('hidden');
+                input.required = false;
+            }
+        }
+
+        async function handleUpdateList(e) {
+            e.preventDefault();
+            if (!isEditMode) return;
+            const listId = document.getElementById('editListIdInput').value;
+            const name = document.getElementById('editListNameInput').value;
+            const type = document.querySelector('input[name="editListType"]:checked').value;
+            const initialBudget = document.getElementById('editListBudgetInput').value || 0;
+
+            await DataService.updateList(listId, { name, type, initialBudget });
+            closeEditListModal();
+            if (currentListId === listId) {
+                await openListDetail(listId);
+            } else {
+                await renderListsView();
+            }
+            showToast('تم تحديث القائمة');
+        }
+
+        function openDeleteConfirm(listId) {
+            if (!isEditMode || !listId) return;
+            pendingDeleteListId = listId;
+            document.getElementById('deleteModal').classList.remove('hidden');
+        }
+
+        function closeDeleteConfirm() {
+            pendingDeleteListId = null;
+            document.getElementById('deleteModal').classList.add('hidden');
+        }
+
+        async function confirmDeleteList() {
+            if (!isEditMode || !pendingDeleteListId) return;
+            const deletedId = pendingDeleteListId;
+            await DataService.deleteList(deletedId);
+            closeDeleteConfirm();
+            if (currentListId === deletedId) {
+                navigateToHome();
+            } else {
+                await renderListsView();
+            }
+            showToast('تم حذف القائمة');
+        }
+
+        function openResetConfirm() {
+            if (!isEditMode || !currentListId) return;
+            document.getElementById('resetModal').classList.remove('hidden');
+        }
+
+        function closeResetConfirm() {
+            document.getElementById('resetModal').classList.add('hidden');
+        }
+
+        async function confirmResetList() {
+            if (!isEditMode || !currentListId) return;
+            await DataService.resetListEntries(currentListId);
+            closeResetConfirm();
+            await openListDetail(currentListId);
+            showToast('تم تصفير جميع عمليات القائمة');
+        }
+
+        async function handleAddEntry(e) {
+            e.preventDefault();
+            if (!isEditMode || !currentListId) return;
+            const amount = document.getElementById('entryAmount').value;
+            const note = document.getElementById('entryNote').value;
+            const dateStr = document.getElementById('entryDate').value;
+
+            await DataService.addTransaction(currentListId, { amount, note, dateStr });
+            document.getElementById('entryAmount').value = '';
+            document.getElementById('entryNote').value = '';
+            document.getElementById('entryDate').value = getTodayDateInputValue();
+            await openListDetail(currentListId);
+            showToast('تم تسجيل العملية');
+        }
+
+        async function openEditEntryModal(entryId) {
+            if (!isEditMode || !currentListId) return;
+            const lists = await DataService.getLists();
+            const list = lists.find(l => l.id === currentListId);
+            if (!list) return;
+            const entry = list.entries.find(e => e.id === entryId);
+            if (!entry) return;
+
+            document.getElementById('editEntryIdInput').value = entry.id;
+            document.getElementById('editEntryAmountInput').value = entry.amount;
+            document.getElementById('editEntryNoteInput').value = entry.note || '';
+            document.getElementById('editEntryDateInput').value = toDateInputValue(entry.createdAt);
+            document.getElementById('editEntryModal').classList.remove('hidden');
+        }
+
+        function closeEditEntryModal() {
+            document.getElementById('editEntryModal').classList.add('hidden');
+        }
+
+        async function handleUpdateEntry(e) {
+            e.preventDefault();
+            if (!isEditMode || !currentListId) return;
+            const entryId = document.getElementById('editEntryIdInput').value;
+            const amount = document.getElementById('editEntryAmountInput').value;
+            const note = document.getElementById('editEntryNoteInput').value;
+            const dateStr = document.getElementById('editEntryDateInput').value;
+
+            await DataService.updateTransaction(currentListId, entryId, { amount, note, dateStr });
+            closeEditEntryModal();
+            await openListDetail(currentListId);
+            showToast('تم تعديل العملية');
+        }
+
+        async function handleDeleteEntry(entryId) {
+            if (!isEditMode || !currentListId) return;
+            await DataService.deleteTransaction(currentListId, entryId);
+            await openListDetail(currentListId);
+            showToast('تم حذف العملية');
+        }
+
+        async function restoreSampleData() {
+            if (!isEditMode) return;
+            await DataService.resetToSamples();
+            await renderListsView();
+            showToast('تم استعادة القوائم التجريبية');
+        }
+
+        function openClearAllModal() {
+            if (!isEditMode) return;
+            document.getElementById('clearAllModal').classList.remove('hidden');
+        }
+
+        function closeClearAllModal() {
+            document.getElementById('clearAllModal').classList.add('hidden');
+        }
+
+        async function confirmClearAllData() {
+            if (!isEditMode) return;
+            await DataService.clearAllLists();
+            closeClearAllModal();
+            currentListId = null;
+            await renderListsView();
+            showToast('تم تصفير جميع بيانات الموقع بنجاح');
+        }
+
+        let currentTheme = 'light';
+
+        function initTheme() {
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                document.documentElement.classList.add('dark');
+                currentTheme = 'dark';
+            } else {
+                document.documentElement.classList.remove('dark');
+                currentTheme = 'light';
+            }
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            currentTheme = isDark ? 'dark' : 'light';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closePinModal();
+                closeChangePinModal();
+                closeCreateModal();
+                closeEditListModal();
+                closeEditEntryModal();
+                closeDeleteConfirm();
+                closeResetConfirm();
+                closeClearAllModal();
+            }
+            const pinModal = document.getElementById('pinModal');
+            if (pinModal && !pinModal.classList.contains('hidden')) {
+                if (/^[0-9]$/.test(e.key)) {
+                    pressPinDigit(e.key);
+                } else if (e.key === 'Backspace') {
+                    backspacePinDigit();
+                }
+            }
+        });
+
+        // ربط الدوال المستدعاة من سمات HTML (onclick / onsubmit / oninput) بنطاق window العام
+        Object.assign(window, {
+            navigateToHome,
+            openChangePinModal,
+            closeChangePinModal,
+            handleSaveNewPin,
+            openEditListModal,
+            closeEditListModal,
+            toggleEditBudgetField,
+            handleUpdateList,
+            handleLockButtonClick,
+            closePinModal,
+            handlePinBackdropClick,
+            pressPinDigit,
+            clearPinInput,
+            backspacePinDigit,
+            toggleTheme,
+            handleListSearch,
+            clearListSearch,
+            setListFilter,
+            openCreateModal,
+            closeCreateModal,
+            toggleBudgetField,
+            handleCreateList,
+            restoreSampleData,
+            openListDetail,
+            handleAddEntry,
+            handleEntriesSearch,
+            clearEntriesSearch,
+            openResetConfirm,
+            closeResetConfirm,
+            confirmResetList,
+            openDeleteConfirm,
+            closeDeleteConfirm,
+            confirmDeleteList,
+            openClearAllModal,
+            closeClearAllModal,
+            confirmClearAllData,
+            openEditEntryModal,
+            closeEditEntryModal,
+            handleUpdateEntry,
+            handleDeleteEntry
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            document.getElementById('entryDate').value = getTodayDateInputValue();
+            syncEditModeUI();
+            DataService.startRealtimeSync();
+        });
+    </script>
+</body>
+</html>
