@@ -2,259 +2,2212 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>الموقع تحت الصيانة | سنعود قريباً</title>
-    
-    <!-- استيراد خط Tajawal و Cairo من Google Fonts -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Doyoon</title>
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Doyoon">
+    <meta id="themeColorMeta" name="theme-color" content="#F7F3E8">
+    <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="">
+    <link id="appFavicon" rel="icon" type="image/png" href="">
+
+    <script>
+        (function generateDoyoonAppIcon() {
+            try {
+                const size = 512;
+                const canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+                if (!ctx) return;
+
+                // خلفية الأخضر العميق والمتوسط حسب الهوية البصرية (#07332F - #1A5A54)
+                const bgGrad = ctx.createLinearGradient(0, 0, size, size);
+                bgGrad.addColorStop(0, '#1A5A54');
+                bgGrad.addColorStop(1, '#07332F');
+
+                ctx.fillStyle = bgGrad;
+                ctx.beginPath();
+                ctx.roundRect(0, 0, size, size, 112);
+                ctx.fill();
+
+                // الحلقة المفتوحة باللون العاجي (#F7F3E8)
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(254, 260, 140, -0.35, Math.PI * 1.72);
+                ctx.lineWidth = 34;
+                ctx.lineCap = 'round';
+                ctx.strokeStyle = '#F7F3E8';
+                ctx.stroke();
+                ctx.restore();
+
+                // السهم الذهبي الصاعد (#E3B23C)
+                ctx.save();
+                ctx.strokeStyle = '#E3B23C';
+                ctx.fillStyle = '#E3B23C';
+                ctx.lineWidth = 34;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+
+                ctx.beginPath();
+                ctx.moveTo(156, 356);
+                ctx.lineTo(232, 274);
+                ctx.lineTo(276, 304);
+                ctx.lineTo(392, 178);
+                ctx.stroke();
+
+                // رأس السهم الذهبي
+                ctx.beginPath();
+                ctx.moveTo(426, 142);
+                ctx.lineTo(348, 158);
+                ctx.lineTo(410, 216);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+
+                const pngDataUrl = canvas.toDataURL('image/png');
+                const appleIcon = document.getElementById('appleTouchIcon');
+                const favicon = document.getElementById('appFavicon');
+                if (appleIcon) appleIcon.href = pngDataUrl;
+                if (favicon) favicon.href = pngDataUrl;
+            } catch (e) {}
+        })();
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-    
-    <!-- استيراد Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- استيراد أيقونات Phosphor Icons -->
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
 
-    <!-- إعدادات Tailwind المخصصة للألوان الفاتحة الهادئة -->
+    <script src="https://cdn.tailwindcss.com"></script>
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Tajawal', 'sans-serif'],
-                        heading: ['Cairo', 'sans-serif'],
-                    },
-                    colors: {
-                        softBg: '#f8fafc',
-                        primaryBlue: '#2563eb',
-                        softEmerald: '#10b981',
-                        darkSlate: '#1e293b',
-                        mutedSlate: '#64748b',
-                    },
-                    animation: {
-                        'spin-slow': 'spin 14s linear infinite',
-                        'spin-reverse-slow': 'spin-reverse 18s linear infinite',
-                        'float-gentle': 'float-gentle 5s ease-in-out infinite',
-                    },
-                    keyframes: {
-                        'spin-reverse': {
-                            '0%': { transform: 'rotate(360deg)' },
-                            '100%': { transform: 'rotate(0deg)' },
-                        },
-                        'float-gentle': {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-6px)' },
+        if (window.tailwind) {
+            tailwind.config = {
+                darkMode: 'class',
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['IBM Plex Sans Arabic', 'Tajawal', 'sans-serif'],
+                            display: ['Tajawal', 'sans-serif'],
                         }
                     }
                 }
-            }
+            };
         }
     </script>
 
     <style>
         body {
-            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 50%, #f1f5f9 100%);
-            color: #1e293b;
-            overflow-x: hidden;
+            font-family: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif;
+            background-color: #F7F3E8;
+            background-image: radial-gradient(circle at 15% 0%, rgba(26, 90, 84, 0.08) 0%, transparent 45%),
+                              radial-gradient(circle at 85% 15%, rgba(227, 178, 60, 0.09) 0%, transparent 40%);
+            color: #07332F;
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.25s ease, color 0.25s ease;
         }
-
-        /* خلفية الكانفاس للدوائر الهندسية الهادئة */
-        #bg-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: 0;
-            pointer-events: none;
+        html.dark body {
+            background-color: #051F1D;
+            background-image: radial-gradient(circle at 15% 0%, rgba(26, 90, 84, 0.22) 0%, transparent 48%),
+                              radial-gradient(circle at 85% 15%, rgba(227, 178, 60, 0.08) 0%, transparent 42%);
+            color: #F7F3E8;
         }
-
-        /* بطاقة مركزية نظيفة بظل ناعم جداً */
-        .clean-card {
-            background: rgba(255, 255, 255, 0.88);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(226, 232, 240, 0.9);
-            box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.06), 0 4px 12px -2px rgba(15, 23, 42, 0.03);
+        .font-num {
+            font-family: 'Tajawal', sans-serif;
+            font-variant-numeric: tabular-nums;
         }
-
-        /* تسريع التروس بلطف عند التمرير أو النقر */
-        .gear-container:hover .gear-main {
-            animation-duration: 4s;
+        .party-tile-ghamdi {
+            background: linear-gradient(160deg, #FDFBF5 0%, #F5EEDB 100%);
+            border: 1.5px solid #E8D9B5;
+            box-shadow: 0 10px 24px -14px rgba(227, 178, 60, 0.28);
         }
-        .gear-container:hover .gear-sub {
-            animation-duration: 5s;
+        html.dark .party-tile-ghamdi {
+            background: linear-gradient(160deg, #112E2B 0%, #0A221F 100%);
+            border: 1.5px solid rgba(227, 178, 60, 0.35);
+            box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.7);
+        }
+        .party-tile-batooq {
+            background: linear-gradient(160deg, #FBF9F2 0%, #E7F0EE 100%);
+            border: 1.5px solid #C5DBD8;
+            box-shadow: 0 10px 24px -14px rgba(7, 51, 47, 0.22);
+        }
+        html.dark .party-tile-batooq {
+            background: linear-gradient(160deg, #0D2B28 0%, #071E1C 100%);
+            border: 1.5px solid rgba(26, 90, 84, 0.55);
+            box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.7);
+        }
+        .surface-card {
+            background: #FCFBF7;
+            border: 1px solid #E5DEC9;
+            box-shadow: 0 6px 20px -12px rgba(7, 51, 47, 0.09);
+        }
+        html.dark .surface-card {
+            background: #0A2522;
+            border: 1px solid #163E3A;
+            box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.65);
+        }
+        .ghamdi-card {
+            background: #FCFBF7;
+            border: 1px solid #E8D9B5;
+            border-right: 4px solid #E3B23C;
+            box-shadow: 0 6px 20px -12px rgba(227, 178, 60, 0.16);
+        }
+        html.dark .ghamdi-card {
+            background: #0A2522;
+            border: 1px solid rgba(227, 178, 60, 0.28);
+            border-right: 4px solid #E3B23C;
+            box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.65);
+        }
+        .batooq-card {
+            background: #FCFBF7;
+            border: 1px solid #C9DDD9;
+            border-right: 4px solid #1A5A54;
+            box-shadow: 0 6px 20px -12px rgba(26, 90, 84, 0.16);
+        }
+        html.dark .batooq-card {
+            background: #0A2522;
+            border: 1px solid rgba(26, 90, 84, 0.45);
+            border-right: 4px solid #2A7D75;
+            box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.65);
+        }
+        .clean-input {
+            background: #F4EFE1;
+            border: 1.5px solid #DFD6BE;
+            color: #07332F;
+            transition: all 0.18s ease;
+        }
+        html.dark .clean-input {
+            background: #0E302C;
+            border: 1.5px solid #1B4B46;
+            color: #F7F3E8;
+        }
+        .clean-input:focus {
+            background: #FFFFFF;
+            border-color: #1A5A54;
+            box-shadow: 0 0 0 3px rgba(26, 90, 84, 0.14);
+        }
+        html.dark .clean-input:focus {
+            background: #123B36;
+            border-color: #E3B23C;
+            box-shadow: 0 0 0 3px rgba(227, 178, 60, 0.2);
+        }
+        html.dark .modal-surface {
+            background-color: #0A2522 !important;
+            border-color: #1A4742 !important;
+            color: #F7F3E8 !important;
+        }
+        html.dark .text-slate-900 { color: #F7F3E8 !important; }
+        html.dark .text-slate-800 { color: #EAE4D3 !important; }
+        html.dark .text-slate-700 { color: #D4CCBA !important; }
+        html.dark .text-slate-600 { color: #B0A997 !important; }
+        html.dark .text-slate-500 { color: #999382 !important; }
+        html.dark .bg-slate-50 { background-color: #0E302C !important; }
+        html.dark .bg-slate-100 { background-color: #133A35 !important; }
+        html.dark .border-slate-100,
+        html.dark .border-slate-200 { border-color: #1A4742 !important; }
+        html.dark .bg-rose-50\/90,
+        html.dark .bg-rose-50\/95,
+        html.dark .bg-rose-50 { background-color: rgba(225, 29, 72, 0.16) !important; }
+        html.dark .border-rose-200,
+        html.dark .border-rose-200\/70,
+        html.dark .border-rose-200\/80,
+        html.dark .border-rose-200\/90 { border-color: rgba(244, 63, 94, 0.32) !important; }
+        html.dark .text-rose-800,
+        html.dark .text-rose-700 { color: #FDA4AF !important; }
+        html.dark .bg-emerald-50\/90,
+        html.dark .bg-emerald-50\/95,
+        html.dark .bg-emerald-50 { background-color: rgba(26, 90, 84, 0.35) !important; }
+        html.dark .border-emerald-200,
+        html.dark .border-emerald-200\/70,
+        html.dark .border-emerald-200\/80,
+        html.dark .border-emerald-200\/90 { border-color: rgba(227, 178, 60, 0.3) !important; }
+        html.dark .text-emerald-800 { color: #E3B23C !important; }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes modalPop {
+            0% { opacity: 0; transform: translateY(10px) scale(0.98); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-modal-pop {
+            animation: modalPop 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shake 0.35s ease-in-out;
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between relative antialiased selection:bg-blue-100 selection:text-primaryBlue">
+<body class="min-h-screen selection:bg-[#1A5A54] selection:text-[#F7F3E8]">
 
-    <!-- خلفية الدوائر الهندسية الناعمة -->
-    <canvas id="bg-canvas"></canvas>
+    <div id="app" class="max-w-2xl mx-auto min-h-screen flex flex-col pb-28">
 
-    <!-- دوائر إضاءة خلفية ناعمة جداً -->
-    <div class="fixed top-[-10%] right-[-5%] w-96 h-96 bg-blue-100/50 rounded-full blur-[100px] pointer-events-none z-0"></div>
-    <div class="fixed bottom-[-10%] left-[-5%] w-96 h-96 bg-emerald-100/40 rounded-full blur-[100px] pointer-events-none z-0"></div>
+        <!-- الشريط العلوي -->
+        <header class="sticky top-0 z-30 bg-[#F7F3E8]/92 dark:bg-[#051F1D]/90 backdrop-blur-md border-b border-[#E5DEC9] dark:border-[#163E3A] px-4 sm:px-6 py-3.5 transition-colors">
+            <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <button id="backBtn" onclick="navigateToHome()" class="hidden w-10 h-10 rounded-2xl bg-[#FCFBF7] dark:bg-[#0A2522] border border-[#DFD6BE] dark:border-[#1A4742] text-[#07332F] dark:text-[#F7F3E8] hover:bg-[#F4EFE1] dark:hover:bg-[#113632] flex items-center justify-center shrink-0 transition" aria-label="رجوع">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </button>
 
-    <!-- المحتوى المركزي البسيط والأنيق -->
-    <main class="relative z-10 flex-grow flex items-center justify-center px-4 py-12">
-        <div class="w-full max-w-lg clean-card rounded-3xl p-8 sm:p-12 text-center transition-all duration-300">
-            
-            <!-- 1. الشارة العلوية: جاري العمل على التحديثات -->
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50/90 border border-emerald-200/70 text-emerald-700 text-xs font-bold mb-6">
-                <span class="relative flex h-2 w-2">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-softEmerald opacity-75"></span>
-                    <span class="relative inline-flex rounded-full h-2 w-2 bg-softEmerald"></span>
-                </span>
-                <span>جاري العمل على التحديثات</span>
+                    <div id="brandLogoMark" class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#1A5A54] to-[#07332F] flex items-center justify-center shadow-md shadow-[#07332F]/25 shrink-0 overflow-hidden" aria-label="شعار Doyoon">
+                        <svg class="w-8 h-8" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M74 37A28 28 0 1 0 77 56" stroke="#F7F3E8" stroke-width="7.2" stroke-linecap="round"/>
+                            <path d="M30 70L45 53L54 59L77 35" stroke="#E3B23C" stroke-width="7.2" stroke-linejoin="round" stroke-linecap="round"/>
+                            <path d="M84 27L68 31L80 43Z" fill="#E3B23C"/>
+                        </svg>
+                    </div>
+
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <h1 id="headerTitle" class="text-lg sm:text-xl font-display font-extrabold text-[#07332F] dark:text-[#F7F3E8] truncate">Doyoon</h1>
+                            <span id="cloudSyncBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FCFBF7] dark:bg-[#0A2522] border border-[#E5DEC9] dark:border-[#1A4742] text-[#1A5A54] dark:text-[#E3B23C] shrink-0">
+                                <span id="cloudSyncDot" class="w-1.5 h-1.5 rounded-full bg-[#E3B23C] animate-pulse"></span>
+                                <span id="cloudSyncText">مزامنة...</span>
+                            </span>
+                        </div>
+                        <p id="headerSubtitle" class="text-xs text-[#1A5A54]/80 dark:text-[#B0A997] truncate">محفظة إدارة الالتزامات والسداد</p>
+                    </div>
+                </div>
+
+                <!-- أزرار التحكم -->
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button id="darkModeToggleBtn" onclick="toggleDarkMode()" class="w-10 h-10 rounded-2xl bg-[#FCFBF7] dark:bg-[#0A2522] border border-[#DFD6BE] dark:border-[#1A4742] text-[#07332F] dark:text-[#E3B23C] hover:bg-[#F4EFE1] dark:hover:bg-[#113632] flex items-center justify-center transition" title="تبديل الوضع الليلي" aria-label="تبديل الوضع الليلي">
+                        <svg id="moonIcon" class="w-4 h-4 text-[#1A5A54]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                        </svg>
+                        <svg id="sunIcon" class="w-4 h-4 hidden text-[#E3B23C]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                    </button>
+
+                    <button id="clearAllDataHeaderBtn" onclick="openClearAllModal()" class="hidden w-10 h-10 rounded-2xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/50 text-rose-700 dark:text-rose-300 hover:bg-rose-100 flex items-center justify-center transition" title="تصفير جميع البيانات">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                        </svg>
+                    </button>
+
+                    <button id="changePinHeaderBtn" onclick="openChangePinModal()" class="hidden w-10 h-10 rounded-2xl bg-[#FDF6E2] dark:bg-[#2A2210] border border-[#E3B23C]/50 text-[#8F6B14] dark:text-[#E3B23C] hover:bg-[#F9ECC8] flex items-center justify-center transition" title="تغيير رمز القفل">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path>
+                        </svg>
+                    </button>
+
+                    <button id="headerEditListBtn" onclick="openEditListModal(currentListId)" class="hidden w-10 h-10 rounded-2xl bg-[#FCFBF7] dark:bg-[#0A2522] border border-[#DFD6BE] dark:border-[#1A4742] text-[#07332F] dark:text-[#F7F3E8] hover:bg-[#F4EFE1] flex items-center justify-center transition" title="تعديل القائمة">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                        </svg>
+                    </button>
+
+                    <button id="lockToggleBtn" onclick="handleLockButtonClick()" class="h-10 px-3.5 rounded-2xl bg-[#FCFBF7] dark:bg-[#0A2522] border border-[#DFD6BE] dark:border-[#1A4742] text-[#07332F] dark:text-[#F7F3E8] hover:bg-[#F4EFE1] dark:hover:bg-[#113632] transition flex items-center gap-1.5" aria-label="حالة القفل">
+                        <svg id="lockedIcon" class="w-4 h-4 text-[#1A5A54] dark:text-[#E3B23C]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                        </svg>
+                        <svg id="unlockedIcon" class="w-4 h-4 hidden text-[#1A5A54] dark:text-[#E3B23C]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"></path>
+                        </svg>
+                        <span id="lockStatusBadge" class="text-xs font-bold text-[#07332F] dark:text-[#F7F3E8]">قراءة</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ==================== الشاشة الرئيسية ==================== -->
+        <main id="listsView" class="flex-1 px-4 sm:px-6 pt-5 space-y-4">
+
+            <!-- بطاقتان متجاورتان بتصميم مربع أنيق لكل قسم -->
+            <div id="sectionHeroesGrid" class="grid grid-cols-2 gap-3">
+                <!-- بطاقة عبدالرحمن الغامدي -->
+                <div id="ghamdiHeroCard" onclick="setListFilter('budget')" class="cursor-pointer party-tile-ghamdi rounded-[26px] p-3.5 sm:p-4 flex flex-col justify-between space-y-3 hover:-translate-y-0.5 transition-all">
+                    <div class="flex items-start justify-between gap-1.5">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="w-7 h-7 rounded-xl bg-[#E3B23C] shrink-0 shadow-xs" aria-hidden="true"></span>
+                            <span class="text-[11px] sm:text-xs font-extrabold text-[#07332F] dark:text-[#F7F3E8] leading-tight line-clamp-2">عبدالرحمن الغامدي</span>
+                        </div>
+                        <span id="ghamdiHeroCount" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#E3B23C]/25 dark:bg-[#E3B23C]/25 text-[#07332F] dark:text-[#E3B23C] shrink-0">0</span>
+                    </div>
+
+                    <div class="bg-[#FCFBF7]/90 dark:bg-[#061A18]/90 backdrop-blur-xs rounded-2xl p-2.5 border border-[#E8D9B5] dark:border-[#E3B23C]/25">
+                        <span class="text-[10px] font-bold text-rose-700 dark:text-rose-300 block">المتبقي</span>
+                        <div id="ghamdiHeroRemaining" class="text-base sm:text-xl font-num font-black text-rose-800 dark:text-rose-300 truncate mt-0.5" dir="ltr">-0 ر.س</div>
+                    </div>
+
+                    <div class="space-y-1 text-[10px] sm:text-[11px]">
+                        <div class="flex items-center justify-between bg-[#E7F0EE] border border-[#C5DBD8] rounded-xl px-2.5 py-1">
+                            <span class="font-bold text-[#07332F] dark:text-[#E3B23C]">المسدد</span>
+                            <span id="ghamdiHeroPaid" class="font-num font-extrabold text-[#07332F] dark:text-[#E3B23C]" dir="ltr">0 ر.س</span>
+                        </div>
+                        <div class="flex items-center justify-between px-1 text-[#07332F]/75 dark:text-[#B0A997] font-semibold">
+                            <span>الأصل</span>
+                            <span id="ghamdiHeroBase" class="font-num" dir="ltr">0 ر.س</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بطاقة عبدالرحمن باطوق -->
+                <div id="batooqHeroCard" onclick="setListFilter('open')" class="cursor-pointer party-tile-batooq rounded-[26px] p-3.5 sm:p-4 flex flex-col justify-between space-y-3 hover:-translate-y-0.5 transition-all">
+                    <div class="flex items-start justify-between gap-1.5">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="w-7 h-7 rounded-xl bg-[#07332F] border border-[#E3B23C]/40 shrink-0 shadow-xs" aria-hidden="true"></span>
+                            <span class="text-[11px] sm:text-xs font-extrabold text-[#07332F] dark:text-[#F7F3E8] leading-tight line-clamp-2">عبدالرحمن باطوق</span>
+                        </div>
+                        <span id="batooqHeroCount" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#1A5A54]/15 dark:bg-[#1A5A54]/45 text-[#07332F] dark:text-[#F7F3E8] shrink-0">0</span>
+                    </div>
+
+                    <div class="bg-[#FCFBF7]/90 dark:bg-[#061A18]/90 backdrop-blur-xs rounded-2xl p-2.5 border border-[#C5DBD8] dark:border-[#1A5A54]/40">
+                        <span class="text-[10px] font-bold text-rose-700 dark:text-rose-300 block">المتبقي</span>
+                        <div id="batooqHeroRemaining" class="text-base sm:text-xl font-num font-black text-rose-800 dark:text-rose-300 truncate mt-0.5" dir="ltr">-0 ر.س</div>
+                    </div>
+
+                    <div class="space-y-1 text-[10px] sm:text-[11px]">
+                        <div class="flex items-center justify-between bg-[#E7F0EE] border border-[#C5DBD8] rounded-xl px-2.5 py-1">
+                            <span class="font-bold text-[#07332F] dark:text-[#E3B23C]">المسدد</span>
+                            <span id="batooqHeroPaid" class="font-num font-extrabold text-[#07332F] dark:text-[#E3B23C]" dir="ltr">0 ر.س</span>
+                        </div>
+                        <div class="flex items-center justify-between px-1 text-[#07332F]/75 dark:text-[#B0A997] font-semibold">
+                            <span>الأصل</span>
+                            <span id="batooqHeroBase" class="font-num" dir="ltr">0 ر.س</span>
+                        </div>
+                    </div>
+                </div>
             </div>
 
-            <!-- 2. رسم توضيحي SVG بسيط وأنيق يتفاعل مع المؤشر والنقر -->
-            <div id="interactive-gear-box" class="gear-container relative w-32 h-32 mx-auto mb-6 flex items-center justify-center cursor-pointer select-none group" title="انقر لتغيير لون التروس بلطف">
-                <!-- دائرة خلفية ناعمة -->
-                <div class="absolute inset-2 rounded-full bg-slate-50 border border-slate-100 group-hover:scale-105 transition-transform duration-300"></div>
-                
-                <!-- الرسم التوضيحي للتروس المتداخلة -->
-                <svg class="relative z-10 w-24 h-24 animate-float-gentle" viewBox="0 0 120 120" fill="none">
-                    <!-- الترس الرئيسي الكبير -->
-                    <g id="main-gear-color" class="gear-main origin-[50px_54px] animate-spin-slow text-primaryBlue transition-colors duration-500">
-                        <path d="M76.5 49.8L71.2 48.9C70.7 46.9 69.9 45 68.9 43.2L72 38.8C72.7 37.8 72.6 36.5 71.7 35.6L68 31.9C67.1 31 65.8 30.9 64.8 31.6L60.4 34.7C58.6 33.7 56.7 32.9 54.7 32.4L53.8 27.1C53.6 25.9 52.5 25 51.3 25H46.1C44.9 25 43.8 25.9 43.6 27.1L42.7 32.4C40.7 32.9 38.8 33.7 37 34.7L32.6 31.6C31.6 30.9 30.3 31 29.4 31.9L25.7 35.6C24.8 36.5 24.7 37.8 25.4 38.8L28.5 43.2C27.5 45 26.7 46.9 26.2 48.9L20.9 49.8C19.7 50 18.8 51.1 18.8 52.3V57.5C18.8 58.7 19.7 59.8 20.9 60L26.2 60.9C26.7 62.9 27.5 64.8 28.5 66.6L25.4 71C24.7 72 24.8 73.3 25.7 74.2L29.4 77.9C30.3 78.8 31.6 78.9 32.6 78.2L37 75.1C38.8 76.1 40.7 76.9 42.7 77.4L43.6 82.7C43.8 83.9 44.9 84.8 46.1 84.8H51.3C52.5 84.8 53.6 83.9 53.8 82.7L54.7 77.4C56.7 76.9 58.6 76.1 60.4 75.1L64.8 78.2C65.8 78.9 67.1 78.8 68 77.9L71.7 74.2C72.6 73.3 72.7 72 72 71L68.9 66.6C69.9 64.8 70.7 62.9 71.2 60.9L76.5 60C77.7 59.8 78.6 58.7 78.6 57.5V52.3C78.6 51.1 77.7 50 76.5 49.8ZM48.7 66.4C42.1 66.4 36.8 61.1 36.8 54.5C36.8 47.9 42.1 42.6 48.7 42.6C55.3 42.6 60.6 47.9 60.6 54.5C60.6 61.1 55.3 66.4 48.7 66.4Z" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
-                        <circle cx="48.7" cy="54.5" r="5" fill="currentColor"/>
-                    </g>
+            <!-- شريط البحث والفلترة -->
+            <div id="listsSearchFilterBar" class="surface-card rounded-3xl p-3.5 space-y-3">
+                <div class="relative">
+                    <svg class="w-4 h-4 text-[#1A5A54]/60 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                    <input type="text" id="listsSearchInput" oninput="handleListSearch(this.value)" placeholder="ابحث عن قائمة بالاسم..."
+                        class="w-full pr-11 pl-10 py-2.5 rounded-2xl clean-input text-sm outline-none transition">
+                    <button id="clearListsSearchBtn" onclick="clearListSearch()" class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-[#1A5A54] hover:text-[#07332F] p-1" aria-label="مسح البحث">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
 
-                    <!-- الترس الثانوي الصغير -->
-                    <g id="sub-gear-color" class="gear-sub origin-[84px_78px] animate-spin-reverse-slow text-softEmerald transition-colors duration-500">
-                        <path d="M99.8 75.5L96.6 75C96.3 73.8 95.8 72.6 95.2 71.5L97.1 68.8C97.5 68.2 97.4 67.4 96.9 66.9L94.7 64.7C94.2 64.2 93.4 64.1 92.8 64.5L90.1 66.4C89 65.8 87.8 65.3 86.6 65L86.1 61.8C86 61.1 85.3 60.5 84.6 60.5H81.4C80.7 60.5 80 61.1 79.9 61.8L79.4 65C78.2 65.3 77 65.8 75.9 66.4L73.2 64.5C72.6 64.1 71.8 64.2 71.3 64.7L69.1 66.9C68.6 67.4 68.5 68.2 68.9 68.8L70.8 71.5C70.2 72.6 69.7 73.8 69.4 75L66.2 75.5C65.5 75.6 64.9 76.3 64.9 77V80.2C64.9 80.9 65.5 81.6 66.2 81.7L69.4 82.2C69.7 83.4 70.2 84.6 70.8 85.7L68.9 88.4C68.5 89 68.6 89.8 69.1 90.3L71.3 92.5C71.8 93 72.6 93.1 73.2 92.7L75.9 90.8C77 91.4 78.2 91.9 79.4 92.2L79.9 95.4C80 96.1 80.7 96.7 81.4 96.7H84.6C85.3 96.7 86 96.1 86.1 95.4L86.6 92.2C87.8 91.9 89 91.4 90.1 90.8L92.8 92.7C93.4 93.1 94.2 93 94.7 92.5L96.9 90.3C97.4 89.8 97.5 89 97.1 88.4L95.2 85.7C95.8 84.6 96.3 83.4 96.6 82.2L99.8 81.7C100.5 81.6 101.1 80.9 101.1 80.2V77C101.1 76.3 100.5 75.6 99.8 75.5ZM83 85.6C79.1 85.6 76 82.5 76 78.6C76 74.7 79.1 71.6 83 71.6C86.9 71.6 90 74.7 90 78.6C90 82.5 86.9 85.6 83 85.6Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-                    </g>
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                    <button type="button" onclick="setListFilter('all')" id="filterBtn_all" class="px-4 py-2 rounded-full text-xs font-bold bg-[#07332F] text-[#F7F3E8] transition whitespace-nowrap">
+                        جميع القوائم
+                    </button>
+                    <button type="button" onclick="setListFilter('budget')" id="filterBtn_budget" class="px-4 py-2 rounded-full text-xs font-bold bg-[#F4EFE1] text-[#07332F] border border-[#E3B23C] hover:bg-[#F5EEDB] transition whitespace-nowrap">
+                        إلتزامات عبدالرحمن الغامدي
+                    </button>
+                    <button type="button" onclick="setListFilter('open')" id="filterBtn_open" class="px-4 py-2 rounded-full text-xs font-bold bg-[#F4EFE1] text-[#1A5A54] border border-[#C5DBD8] hover:bg-[#E7F0EE] transition whitespace-nowrap">
+                        إلتزامات عبدالرحمن باطوق
+                    </button>
+                </div>
+            </div>
+
+            <!-- قائمة البطاقات -->
+            <div id="listsContainer" class="space-y-3"></div>
+
+            <!-- حالة عدم وجود قوائم -->
+            <div id="emptyState" class="hidden flex-col items-center justify-center text-center py-16 px-6 rounded-3xl surface-card">
+                <div class="w-16 h-16 rounded-2xl bg-[#E7F0EE] text-[#1A5A54] flex items-center justify-center mb-4">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                    </svg>
+                </div>
+                <h3 class="text-base font-extrabold text-[#07332F] dark:text-[#F7F3E8] mb-1">لا توجد قوائم مسجلة بعد</h3>
+                <p id="emptyStateDesc" class="text-xs sm:text-sm text-[#1A5A54]/80 dark:text-[#B0A997] max-w-xs mb-6 leading-relaxed">الموقع حالياً في وضع القراءة فقط. اضغط على زر القفل في الأعلى لفتح وضع التعديل.</p>
+                <div class="flex flex-wrap items-center justify-center gap-2.5">
+                    <button id="emptyCreateBtn" onclick="openCreateModal()" class="hidden px-5 py-2.5 rounded-2xl bg-[#07332F] hover:bg-[#1A5A54] text-[#F7F3E8] font-bold text-sm transition">
+                        + إنشاء قائمة جديدة
+                    </button>
+                    <button id="restoreDemoBtn" onclick="restoreSampleData()" class="hidden px-4 py-2.5 rounded-2xl bg-[#E7F0EE] hover:bg-[#D4E4E1] text-[#07332F] font-semibold text-xs transition">
+                        استعادة بيانات تجريبية
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- ==================== شاشة تفاصيل القائمة ==================== -->
+        <section id="detailView" class="hidden flex-1 px-4 sm:px-6 pt-5 space-y-4 animate-modal-pop">
+
+            <div id="detailSummaryCard" class="rounded-3xl p-5 surface-card space-y-4"></div>
+
+            <form id="addEntryForm" onsubmit="handleAddEntry(event)" class="hidden rounded-3xl p-5 surface-card space-y-3.5">
+                <div class="flex items-center justify-between border-b border-[#E5DEC9] pb-3">
+                    <span class="text-sm font-extrabold text-slate-900">تسجيل عملية سداد جديدة</span>
+                    <span id="entryModeHint" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full"></span>
+                </div>
+
+                <div class="grid grid-cols-12 gap-2.5">
+                    <div class="col-span-5">
+                        <label class="block text-[11px] font-semibold text-slate-500 mb-1">المبلغ (ر.س)</label>
+                        <input type="number" id="entryAmount" step="any" min="0.01" required placeholder="0.00"
+                            class="w-full px-3.5 py-3 rounded-2xl clean-input text-base font-num font-bold outline-none text-center">
+                    </div>
+                    <div class="col-span-7">
+                        <label class="block text-[11px] font-semibold text-slate-500 mb-1">التاريخ</label>
+                        <input type="date" id="entryDate" required
+                            class="w-full px-3.5 py-3 rounded-2xl clean-input text-xs font-bold outline-none text-center" dir="ltr">
+                    </div>
+                    <div class="col-span-12">
+                        <label class="block text-[11px] font-semibold text-slate-500 mb-1">البيان / الوصف (اختياري)</label>
+                        <input type="text" id="entryNote" placeholder="مثال: تحويل بنكي، دفعة شهرية..."
+                            class="w-full px-3.5 py-2.5 rounded-2xl clean-input text-sm outline-none">
+                    </div>
+                    <div class="col-span-12">
+                        <div class="flex items-center justify-between mb-1">
+                            <label class="text-[11px] font-semibold text-slate-500">رسالة نصية مرفقة (اختياري)</label>
+                            <button type="button" onclick="pasteEntryMessageText()" class="text-[11px] font-bold text-[#1A5A54] dark:text-[#E3B23C] hover:underline flex items-center gap-1">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                                </svg>
+                                <span>لصق الرسالة</span>
+                            </button>
+                        </div>
+                        <textarea id="entryCopyMessage" rows="3" placeholder="الصق الكلام النصي هنا..."
+                            class="w-full p-3.5 rounded-2xl clean-input text-sm leading-relaxed outline-none resize-y min-h-[84px]"></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-2xl bg-[#07332F] hover:bg-[#1A5A54] active:scale-[0.99] text-[#F7F3E8] font-bold text-sm transition flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4 text-[#E3B23C]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                    <span>خصم من الالتزام وحفظ</span>
+                </button>
+            </form>
+
+            <div class="space-y-3">
+                <div class="flex items-center justify-between px-1">
+                    <h3 class="text-sm font-extrabold text-slate-900">سجل الدفعات والعمليات</h3>
+                    <span id="entriesCount" class="text-xs font-bold text-[#07332F] bg-[#FCFBF7] px-2.5 py-0.5 rounded-full border border-[#DFD6BE]">0 عمليات</span>
+                </div>
+
+                <div id="entriesSearchWrapper" class="relative">
+                    <svg class="w-4 h-4 text-[#1A5A54]/60 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                    <input type="text" id="entriesSearchInput" oninput="handleEntriesSearch(this.value)" placeholder="ابحث بالوصف، المبلغ، أو التاريخ..."
+                        class="w-full pr-10 pl-9 py-2.5 rounded-2xl bg-[#FCFBF7] border border-[#DFD6BE] focus:border-[#1A5A54] text-xs outline-none transition">
+                    <button id="clearEntriesSearchBtn" onclick="clearEntriesSearch()" class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-[#1A5A54] hover:text-[#07332F] p-1" aria-label="مسح البحث">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <div id="entriesContainer" class="space-y-2.5"></div>
+            </div>
+
+            <div id="deleteListWrapper" class="hidden pt-3 pb-6 flex flex-wrap items-center justify-center gap-3">
+                <button onclick="openResetConfirm()" class="text-xs font-bold text-[#8F6B14] px-4 py-2.5 rounded-2xl bg-[#FDF6E2] border border-[#E3B23C]/50 hover:bg-[#F9ECC8] transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                    </svg>
+                    <span>تصفير العمليات</span>
+                </button>
+                <button onclick="openDeleteConfirm(currentListId)" class="text-xs font-bold text-rose-700 px-4 py-2.5 rounded-2xl bg-rose-50 border border-rose-200 hover:bg-rose-100 transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                    </svg>
+                    <span>حذف القائمة بالكامل</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- زر إضافة قائمة عائم (وضع التعديل فقط) -->
+        <div id="fabContainer" class="hidden fixed bottom-6 inset-x-0 max-w-2xl mx-auto px-5 pointer-events-none flex justify-end z-20">
+            <button onclick="openCreateModal()" class="pointer-events-auto flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-[#07332F] hover:bg-[#1A5A54] active:scale-95 text-[#F7F3E8] font-bold text-sm shadow-xl shadow-[#07332F]/30 border border-[#E3B23C]/40 transition">
+                <svg class="w-5 h-5 text-[#E3B23C]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path>
+                </svg>
+                <span>قائمة جديدة</span>
+            </button>
+        </div>
+
+    </div>
+
+    <!-- نافذة رمز PIN -->
+    <div id="pinModal" onclick="handlePinBackdropClick(event)" class="hidden fixed inset-0 z-50 bg-[#07332F]/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div id="pinModalCard" class="modal-surface bg-[#FCFBF7] w-full max-w-xs rounded-3xl p-6 shadow-2xl border border-[#DFD6BE] animate-modal-pop space-y-5 text-center relative">
+            <button type="button" onclick="closePinModal()" class="absolute top-4 left-4 p-2 rounded-xl bg-slate-100 text-slate-600 hover:text-slate-900 transition" aria-label="إغلاق">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+
+            <div class="w-12 h-12 rounded-2xl bg-[#07332F] text-[#E3B23C] flex items-center justify-center mx-auto">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
                 </svg>
             </div>
 
-            <!-- 3. العنوان الرئيسي والوصف المهذب -->
-            <h1 class="font-heading font-extrabold text-2xl sm:text-3xl text-darkSlate mb-3 tracking-tight">
-                الموقع تحت الصيانة حالياً
-            </h1>
-            <p class="text-mutedSlate text-sm sm:text-base leading-relaxed max-w-md mx-auto">
-                نقوم ببعض التحسينات والتحديثات لتقديم تجربة أفضل لكم. سنعود للعمل قريباً جداً، شكراً لصبركم وتفهمكم.
-            </p>
+            <div>
+                <h3 class="text-base font-extrabold text-slate-900">فتح وضع التعديل</h3>
+                <p class="text-xs text-slate-500 mt-1">أدخل رمز PIN المكون من 4 أرقام</p>
+            </div>
 
+            <div id="pinDotsContainer" dir="ltr" class="flex justify-center gap-3.5 py-1">
+                <div id="pinDot0" class="w-3.5 h-3.5 rounded-full border-2 border-slate-300 transition-all"></div>
+                <div id="pinDot1" class="w-3.5 h-3.5 rounded-full border-2 border-slate-300 transition-all"></div>
+                <div id="pinDot2" class="w-3.5 h-3.5 rounded-full border-2 border-slate-300 transition-all"></div>
+                <div id="pinDot3" class="w-3.5 h-3.5 rounded-full border-2 border-slate-300 transition-all"></div>
+            </div>
+
+            <p id="pinErrorMsg" class="hidden text-xs font-bold text-rose-600">الرمز غير صحيح، حاول مرة أخرى</p>
+
+            <div dir="ltr" class="grid grid-cols-3 gap-2 pt-1">
+                <button type="button" onclick="pressPinDigit('1')" class="py-3 rounded-2xl bg-slate-50 border border-slate-200 hover:bg-slate-100 active:scale-95 text-lg font-num font-extrabold text-slate-900 transition">1</button>
+                <button type="button" onclick="pressPinDigit('2')" class="py-3 rounded-2xl bg-slate-50 border border-slate-200 hover:bg-slate-100 active:scale-95 text-lg font-num font-extrabold text-slate-900 transition">2</button>
+                <button type="button" onclick="pressPinDigit('3')" class="py-3 rounded-2xl bg-slate-50 border border-slate-200 hover:bg-slate-100 active:scale-95 text-lg font-num font-extrabold text-slate-900 transition">3</button>
+                <button type="button" onclick="pressPinDigit('4')" class="py-3 rounded-2xl bg-slate-50 border border-slate-200 hover:bg-slate-100 active:scale-95 text-lg font-num font-extrabold text-slate-900 transition">4</button>
+                <button type="button" onclick="pressPinDigit('5')" class="py-3 rounded-2xl bg-slate-50 border border-slate-200 hover:bg-slate-100 active:scale-95 text-lg font-num font-extrabold text-slate-900 transition">5</button>
+                <button type="button" onclick="pressPinDigit('6')" class="py-3 rounded-2xl bg-slate-50 border border-slate-200 hover:bg-slate-100 active:scale-95 text-lg font-num font-extrabold text-slate-900 transition">6</button>
+                <button type="button" onclick="pressPinDigit('7')" class="py-3 rounded-2xl bg-slate-50 border border-slate-200 hover:bg-slate-100 active:scale-95 text-lg font-num font-extrabold text-slate-900 transition">7</button>
+                <button type="button" onclick="pressPinDigit('8')" class="py-3 rounded-2xl bg-slate-50 border border-slate-200 hover:bg-slate-100 active:scale-95 text-lg font-num font-extrabold text-slate-900 transition">8</button>
+                <button type="button" onclick="pressPinDigit('9')" class="py-3 rounded-2xl bg-slate-50 border border-slate-200 hover:bg-slate-100 active:scale-95 text-lg font-num font-extrabold text-slate-900 transition">9</button>
+                <button type="button" onclick="clearPinInput()" class="py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-xs font-bold text-slate-700 transition">مسح</button>
+                <button type="button" onclick="pressPinDigit('0')" class="py-3 rounded-2xl bg-slate-50 border border-slate-200 hover:bg-slate-100 active:scale-95 text-lg font-num font-extrabold text-slate-900 transition">0</button>
+                <button type="button" onclick="backspacePinDigit()" class="py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 flex items-center justify-center text-slate-700 transition" aria-label="حذف رقم">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2M3 12l6.414 6.414a2 2 0 001.414.586H19a2 2 0 002-2V7a2 2 0 00-2-2h-8.172a2 2 0 00-1.414.586L3 12z"></path>
+                    </svg>
+                </button>
+            </div>
         </div>
-    </main>
+    </div>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            
-            /* 1. تفاعل لطيف عند النقر على التروس لتبديل الألوان الهادئة */
-            const gearBox = document.getElementById('interactive-gear-box');
-            const mainGear = document.getElementById('main-gear-color');
-            const subGear = document.getElementById('sub-gear-color');
-            let colorSwapped = false;
+    <!-- نافذة تغيير رمز PIN السحابي -->
+    <div id="changePinModal" onclick="if(event.target === this) closeChangePinModal()" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="modal-surface bg-white w-full max-w-xs rounded-3xl p-6 shadow-2xl border border-[#DCE2EC] animate-modal-pop space-y-5 relative">
+            <button type="button" onclick="closeChangePinModal()" class="absolute top-4 left-4 p-2 rounded-xl bg-slate-100 text-slate-600 hover:text-slate-900 transition" aria-label="إغلاق">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
 
-            gearBox.addEventListener('click', () => {
-                colorSwapped = !colorSwapped;
-                if (colorSwapped) {
-                    mainGear.classList.replace('text-primaryBlue', 'text-softEmerald');
-                    subGear.classList.replace('text-softEmerald', 'text-primaryBlue');
+            <div class="text-center space-y-1.5 pt-1">
+                <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto mb-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-base font-extrabold text-slate-900">تغيير رمز القفل (PIN)</h3>
+                <p class="text-xs text-slate-500">يُحفظ الرمز الجديد مباشرة في السحابة</p>
+            </div>
+
+            <form id="changePinForm" onsubmit="handleSaveNewPin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1.5 text-center">أدخل الرمز الجديد (4 أرقام)</label>
+                    <input type="password" id="newPinInput" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="••••"
+                        class="w-full px-4 py-3 rounded-2xl clean-input text-xl font-extrabold tracking-[0.6em] outline-none text-center" dir="ltr">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1.5 text-center">تأكيد الرمز الجديد</label>
+                    <input type="password" id="confirmNewPinInput" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="••••"
+                        class="w-full px-4 py-3 rounded-2xl clean-input text-xl font-extrabold tracking-[0.6em] outline-none text-center" dir="ltr">
+                </div>
+
+                <p id="changePinError" class="hidden text-xs font-bold text-rose-600 text-center"></p>
+
+                <div class="flex gap-2 pt-1">
+                    <button type="button" onclick="closeChangePinModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">
+                        إلغاء
+                    </button>
+                    <button type="submit" class="flex-[2] py-2.5 rounded-xl bg-[#07332F] hover:bg-[#1A5A54] text-[#F7F3E8] font-bold text-xs">
+                        حفظ الرمز سحابياً
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة إنشاء قائمة جديدة -->
+    <div id="createModal" onclick="if(event.target === this) closeCreateModal()" class="hidden fixed inset-0 z-50 bg-[#07332F]/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="modal-surface bg-[#FCFBF7] w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border border-[#DFD6BE] animate-modal-pop space-y-5">
+            <div class="flex items-center justify-between">
+                <h2 class="text-lg font-extrabold text-slate-900">إنشاء قائمة التزام جديدة</h2>
+                <button onclick="closeCreateModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="createListForm" onsubmit="handleCreateList(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1.5">اسم القائمة</label>
+                    <input type="text" id="listNameInput" required placeholder="مثال: مقاضي الشهر، قسط السيارة، التزامات..."
+                        class="w-full px-4 py-3 rounded-2xl clean-input text-sm font-medium outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1.5">الطرف صاحب الالتزام</label>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="listType" value="budget" checked onchange="toggleBudgetField()" class="peer sr-only">
+                            <div class="p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 peer-checked:border-[#E3B23C] peer-checked:bg-[#FDF6E2] transition text-center space-y-1">
+                                <div class="text-[#07332F] font-extrabold text-xs leading-snug">إلتزامات عبدالرحمن الغامدي</div>
+                                <div class="text-[11px] text-slate-500 leading-tight">يُخصم منها السداد</div>
+                            </div>
+                        </label>
+
+                        <label class="cursor-pointer">
+                            <input type="radio" name="listType" value="open" onchange="toggleBudgetField()" class="peer sr-only">
+                            <div class="p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 peer-checked:border-[#1A5A54] peer-checked:bg-[#E7F0EE] transition text-center space-y-1">
+                                <div class="text-[#07332F] font-extrabold text-xs leading-snug">إلتزامات عبدالرحمن باطوق</div>
+                                <div class="text-[11px] text-slate-500 leading-tight">يُخصم منها السداد</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="budgetFieldWrapper">
+                    <label class="block text-xs font-bold text-slate-600 mb-1.5">مبلغ الالتزام الأساسي بالريال</label>
+                    <input type="number" id="listBudgetInput" step="any" min="0.01" required placeholder="0.00"
+                        class="w-full px-4 py-3 rounded-2xl clean-input text-base font-num font-bold outline-none">
+                </div>
+
+                <div class="pt-2 flex gap-2.5">
+                    <button type="button" onclick="closeCreateModal()" class="flex-1 py-3 rounded-2xl bg-slate-100 text-slate-700 font-bold text-sm hover:bg-slate-200 transition">
+                        إلغاء
+                    </button>
+                    <button type="submit" class="flex-[2] py-3 rounded-2xl bg-[#07332F] hover:bg-[#1A5A54] text-[#F7F3E8] font-bold text-sm transition">
+                        حفظ القائمة
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة تعديل القائمة -->
+    <div id="editListModal" onclick="if(event.target === this) closeEditListModal()" class="hidden fixed inset-0 z-50 bg-[#07332F]/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="modal-surface bg-[#FCFBF7] w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border border-[#DFD6BE] animate-modal-pop space-y-5">
+            <div class="flex items-center justify-between">
+                <h2 class="text-lg font-extrabold text-slate-900">تعديل إعدادات القائمة</h2>
+                <button onclick="closeEditListModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="editListForm" onsubmit="handleUpdateList(event)" class="space-y-4">
+                <input type="hidden" id="editListIdInput">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1.5">اسم القائمة</label>
+                    <input type="text" id="editListNameInput" required
+                        class="w-full px-4 py-3 rounded-2xl clean-input text-sm font-medium outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1.5">الطرف صاحب الالتزام</label>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="editListType" value="budget" onchange="toggleEditBudgetField()" class="peer sr-only">
+                            <div class="p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 peer-checked:border-[#E3B23C] peer-checked:bg-[#FDF6E2] transition text-center space-y-1">
+                                <div class="text-[#07332F] font-extrabold text-xs leading-snug">إلتزامات عبدالرحمن الغامدي</div>
+                                <div class="text-[11px] text-slate-500 leading-tight">يُخصم منها السداد</div>
+                            </div>
+                        </label>
+
+                        <label class="cursor-pointer">
+                            <input type="radio" name="editListType" value="open" onchange="toggleEditBudgetField()" class="peer sr-only">
+                            <div class="p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 peer-checked:border-[#1A5A54] peer-checked:bg-[#E7F0EE] transition text-center space-y-1">
+                                <div class="text-[#07332F] font-extrabold text-xs leading-snug">إلتزامات عبدالرحمن باطوق</div>
+                                <div class="text-[11px] text-slate-500 leading-tight">يُخصم منها السداد</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="editBudgetFieldWrapper">
+                    <label class="block text-xs font-bold text-slate-600 mb-1.5">مبلغ الالتزام الأساسي بالريال</label>
+                    <input type="number" id="editListBudgetInput" step="any" min="0.01" required placeholder="0.00"
+                        class="w-full px-4 py-3 rounded-2xl clean-input text-base font-num font-bold outline-none">
+                </div>
+
+                <div class="pt-2 flex gap-2.5">
+                    <button type="button" onclick="closeEditListModal()" class="flex-1 py-3 rounded-2xl bg-slate-100 text-slate-700 font-bold text-sm hover:bg-slate-200 transition">
+                        إلغاء
+                    </button>
+                    <button type="submit" class="flex-[2] py-3 rounded-2xl bg-[#07332F] hover:bg-[#1A5A54] text-[#F7F3E8] font-bold text-sm transition">
+                        حفظ التعديلات
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة تعديل عملية مالية -->
+    <div id="editEntryModal" onclick="if(event.target === this) closeEditEntryModal()" class="hidden fixed inset-0 z-50 bg-[#07332F]/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="modal-surface bg-[#FCFBF7] w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border border-[#DFD6BE] animate-modal-pop space-y-5">
+            <div class="flex items-center justify-between">
+                <h2 class="text-lg font-extrabold text-slate-900">تعديل العملية</h2>
+                <button onclick="closeEditEntryModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="editEntryForm" onsubmit="handleUpdateEntry(event)" class="space-y-4">
+                <input type="hidden" id="editEntryIdInput">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1.5">المبلغ (ر.س)</label>
+                    <input type="number" id="editEntryAmountInput" step="any" min="0.01" required
+                        class="w-full px-4 py-3 rounded-2xl clean-input text-base font-num font-bold outline-none text-center">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1.5">الوصف / الملاحظة</label>
+                    <input type="text" id="editEntryNoteInput" placeholder="وصف مختصر (اختياري)"
+                        class="w-full px-4 py-3 rounded-2xl clean-input text-sm outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1.5">تاريخ العملية</label>
+                    <input type="date" id="editEntryDateInput" required
+                        class="w-full px-4 py-3 rounded-2xl clean-input text-sm font-bold outline-none text-center" dir="ltr">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1.5">الرسالة النصية المرفقة (اختياري)</label>
+                    <textarea id="editEntryMessageInput" rows="3" placeholder="كلام نصي اختياري..."
+                        class="w-full p-3.5 rounded-2xl clean-input text-sm leading-relaxed outline-none resize-y"></textarea>
+                </div>
+
+                <div class="pt-2 flex gap-2.5">
+                    <button type="button" onclick="closeEditEntryModal()" class="flex-1 py-3 rounded-2xl bg-slate-100 text-slate-700 font-bold text-sm hover:bg-slate-200 transition">
+                        إلغاء
+                    </button>
+                    <button type="submit" class="flex-[2] py-3 rounded-2xl bg-[#07332F] hover:bg-[#1A5A54] text-[#F7F3E8] font-bold text-sm transition">
+                        حفظ التعديلات
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة تأكيد حذف القائمة -->
+    <div id="deleteModal" onclick="if(event.target === this) closeDeleteConfirm()" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="modal-surface bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl border border-[#DCE2EC] animate-modal-pop text-center space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                </svg>
+            </div>
+            <div>
+                <h3 class="text-base font-extrabold text-slate-900">حذف القائمة؟</h3>
+                <p class="text-xs text-slate-500 mt-1">سيتم حذف القائمة وجميع العمليات المسجلة بداخلها نهائياً.</p>
+            </div>
+            <div class="flex gap-2.5 pt-2">
+                <button onclick="closeDeleteConfirm()" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">
+                    تراجع
+                </button>
+                <button onclick="confirmDeleteList()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs">
+                    نعم، احذفها
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة تأكيد تصفير العمليات -->
+    <div id="resetModal" onclick="if(event.target === this) closeResetConfirm()" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="modal-surface bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl border border-[#DCE2EC] animate-modal-pop text-center space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                </svg>
+            </div>
+            <div>
+                <h3 class="text-base font-extrabold text-slate-900">تصفير عمليات القائمة؟</h3>
+                <p class="text-xs text-slate-500 mt-1">سيتم مسح جميع العمليات المسجلة داخل هذه القائمة، مع الإبقاء على القائمة ومبلغها الأساسي كما هو.</p>
+            </div>
+            <div class="flex gap-2.5 pt-2">
+                <button onclick="closeResetConfirm()" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">
+                    تراجع
+                </button>
+                <button onclick="confirmResetList()" class="flex-1 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs">
+                    نعم، صفّر العمليات
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة تأكيد مسح جميع البيانات -->
+    <div id="clearAllModal" onclick="if(event.target === this) closeClearAllModal()" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="modal-surface bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl border border-[#DCE2EC] animate-modal-pop text-center space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                </svg>
+            </div>
+            <div>
+                <h3 class="text-base font-extrabold text-slate-900">تصفير جميع بيانات الموقع؟</h3>
+                <p class="text-xs text-slate-500 mt-1">سيتم حذف جميع القوائم والعمليات المخزنة في السحابة نهائياً ليبدأ الموقع نظيفاً من الصفر.</p>
+            </div>
+            <div class="flex gap-2.5 pt-2">
+                <button onclick="closeClearAllModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">
+                    تراجع
+                </button>
+                <button onclick="confirmClearAllData()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs">
+                    نعم، صفّر الكل
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- إشعار منبثق (Toast) في الأسفل -->
+    <div id="toast" class="fixed bottom-6 inset-x-0 mx-auto w-fit max-w-[90vw] z-50 px-4 py-2.5 rounded-2xl bg-[#07332F] border border-[#E3B23C]/40 text-[#F7F3E8] text-xs font-bold shadow-xl opacity-0 pointer-events-none transition-all duration-200 transform translate-y-2">
+        <span id="toastMessage">تم الحفظ</span>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import {
+            getFirestore,
+            collection,
+            doc,
+            setDoc,
+            updateDoc,
+            deleteDoc,
+            getDocs,
+            getDoc
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyB-VEmquORd7imlDqVbsjeGZqUmLmu9c_Q",
+            authDomain: "doyoon-app.firebaseapp.com",
+            projectId: "doyoon-app",
+            storageBucket: "doyoon-app.firebasestorage.app",
+            messagingSenderId: "404997625954",
+            appId: "1:404997625954:web:3a453d6e3f3daa60fb993b"
+        };
+
+        let db = null;
+        let listsCollectionRef = null;
+        let settingsDocRef = null;
+        let themeDocRef = null;
+        let syncTimerId = null;
+        let isSyncingNow = false;
+        let hasCloudThemePreference = false;
+
+        try {
+            const firebaseApp = initializeApp(firebaseConfig);
+            db = getFirestore(firebaseApp);
+            listsCollectionRef = collection(db, 'doyoon_lists');
+            settingsDocRef = doc(db, 'doyoon_settings', 'security');
+            themeDocRef = doc(db, 'doyoon_settings', 'appearance');
+        } catch (err) {
+            console.error('Firebase init error:', err);
+        }
+
+        function sanitizeDisplayName(name) {
+            return String(name || '')
+                .replace(/[\(\)\[\]\{\}\-\+=\*\/\\|@#\$%\^&~`<>]/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function extractPlainSpeechOnly(rawText) {
+            const text = String(rawText || '');
+            const speechOnly = text.replace(/[^\u0600-\u06FFa-zA-Z0-9\s\n]/g, ' ');
+            return speechOnly
+                .split('\n')
+                .map(line => line.replace(/\s+/g, ' ').trim())
+                .filter(Boolean)
+                .join('\n');
+        }
+
+        async function pasteEntryMessageText() {
+            const input = document.getElementById('entryCopyMessage');
+            if (!input) return;
+
+            input.focus();
+
+            try {
+                if (navigator.clipboard && typeof navigator.clipboard.readText === 'function') {
+                    const clipboardText = await navigator.clipboard.readText();
+                    const cleanSpeech = extractPlainSpeechOnly(clipboardText);
+                    if (!cleanSpeech) {
+                        showToast('لا يوجد كلام نصي للصقه');
+                        return;
+                    }
+                    input.value = cleanSpeech;
+                    showToast('تم لصق الكلام');
+                    return;
+                }
+            } catch (err) {}
+
+            try {
+                const beforeVal = input.value;
+                document.execCommand('paste');
+                const cleanSpeech = extractPlainSpeechOnly(input.value);
+                if (cleanSpeech) {
+                    input.value = cleanSpeech;
+                    showToast('تم لصق الكلام');
                 } else {
-                    mainGear.classList.replace('text-softEmerald', 'text-primaryBlue');
-                    subGear.classList.replace('text-primaryBlue', 'text-softEmerald');
+                    input.value = beforeVal;
+                    showToast('الصق الكلام داخل الحقل مباشرة');
                 }
-            });
-
-            /* 2. خلفية الدوائر الهندسية الناعمة التي تستجيب لحركة المؤشر بهدوء */
-            const canvas = document.getElementById('bg-canvas');
-            const ctx = canvas.getContext('2d');
-            let width, height;
-            let circles = [];
-            const mouse = { x: null, y: null };
-
-            window.addEventListener('mousemove', (e) => {
-                mouse.x = e.clientX;
-                mouse.y = e.clientY;
-            });
-
-            window.addEventListener('mouseout', () => {
-                mouse.x = null;
-                mouse.y = null;
-            });
-
-            function resize() {
-                width = canvas.width = window.innerWidth;
-                height = canvas.height = window.innerHeight;
-                initCircles();
+            } catch (err) {
+                showToast('الصق الكلام داخل الحقل مباشرة');
             }
+        }
 
-            class SoftCircle {
-                constructor() {
-                    this.x = Math.random() * width;
-                    this.y = Math.random() * height;
-                    this.radius = Math.random() * 24 + 8;
-                    this.vx = (Math.random() - 0.5) * 0.35;
-                    this.vy = (Math.random() - 0.5) * 0.35;
-                    // ألوان فاتحة وشفافة جداً غير مشتتة
-                    const palette = [
-                        'rgba(37, 99, 235, 0.05)',   // أزرق ناعم شفاف
-                        'rgba(16, 185, 129, 0.05)',  // أخضر زمردي شفاف
-                        'rgba(148, 163, 184, 0.08)'  // رمادي ناعم شفاف
-                    ];
-                    this.color = palette[Math.floor(Math.random() * palette.length)];
-                    this.strokeColor = 'rgba(203, 213, 225, 0.35)';
+        function copySavedEntryMessage(entryId) {
+            if (!currentListId) return;
+            const list = cachedLists.find(l => l.id === currentListId);
+            if (!list) return;
+            const entry = list.entries.find(e => e.id === entryId);
+            const text = entry && entry.copyMessage ? extractPlainSpeechOnly(entry.copyMessage) : '';
+            if (!text) {
+                showToast('لا توجد رسالة نصية محفوظة لهذه العملية');
+                return;
+            }
+            const tempArea = document.createElement('textarea');
+            tempArea.value = text;
+            tempArea.style.position = 'fixed';
+            tempArea.style.opacity = '0';
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('تم نسخ الكلام');
+            } catch (err) {
+                showToast('تعذر نسخ النص');
+            }
+            document.body.removeChild(tempArea);
+        }
+
+        let cachedLists = [];
+        let cloudPinHash = null;
+        let isPinLoadedFromCloud = false;
+
+        async function hashPinCode(pin) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode('doyoon_salt_' + pin);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            return Array.from(new Uint8Array(hashBuffer))
+                .map(b => b.toString(16).padStart(2, '0'))
+                .join('');
+        }
+
+        function setCloudStatus(state) {
+            const dot = document.getElementById('cloudSyncDot');
+            const text = document.getElementById('cloudSyncText');
+            if (!dot || !text) return;
+
+            if (state === 'connected') {
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500';
+                text.textContent = 'متصل';
+            } else if (state === 'error') {
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-rose-500';
+                text.textContent = 'غير متصل';
+            } else {
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse';
+                text.textContent = 'مزامنة...';
+            }
+        }
+
+        function getDefaultSampleLists() {
+            const now = Date.now();
+            const day = 24 * 3600 * 1000;
+            return [
+                {
+                    id: 'lst_demo_1',
+                    name: 'مقاضي البيت الشهرية',
+                    type: 'budget',
+                    initialBudget: 2500,
+                    createdAt: new Date(now - 5 * day).toISOString(),
+                    entries: [
+                        { id: 'ent_d1_1', amount: 640, note: 'سوبرماركت الدانوب', createdAt: new Date(now - 1 * day).toISOString() },
+                        { id: 'ent_d1_2', amount: 420, note: 'لحوم ودواجن طازجة', createdAt: new Date(now - 2 * day).toISOString() }
+                    ]
+                },
+                {
+                    id: 'lst_demo_2',
+                    name: 'التزامات وعهد باطوق',
+                    type: 'open',
+                    initialBudget: 2750,
+                    createdAt: new Date(now - 10 * day).toISOString(),
+                    entries: [
+                        { id: 'ent_d2_1', amount: 1500, note: 'دفعة سداد أولى', createdAt: new Date(now - 2 * day).toISOString() }
+                    ]
                 }
+            ];
+        }
 
-                update() {
-                    this.x += this.vx;
-                    this.y += this.vy;
+        function buildListsSignature(items) {
+            return JSON.stringify(items);
+        }
 
-                    if (this.x - this.radius > width) this.x = -this.radius;
-                    if (this.x + this.radius < 0) this.x = width + this.radius;
-                    if (this.y - this.radius > height) this.y = -this.radius;
-                    if (this.y + this.radius < 0) this.y = height + this.radius;
+        const DataService = {
+            async pullCloudOnce(forceRender = false) {
+                if (!db || !listsCollectionRef || !settingsDocRef) {
+                    setCloudStatus('error');
+                    isPinLoadedFromCloud = true;
+                    return;
+                }
+                if (isSyncingNow) return;
+                isSyncingNow = true;
 
-                    // استجابة خفيفة وهادئة لحركة المؤشر
-                    if (mouse.x !== null && mouse.y !== null) {
-                        const dx = this.x - mouse.x;
-                        const dy = this.y - mouse.y;
-                        const dist = Math.sqrt(dx * dx + dy * dy);
-                        if (dist < 130) {
-                            const push = (130 - dist) / 130;
-                            this.x += (dx / dist) * push * 0.8;
-                            this.y += (dy / dist) * push * 0.8;
+                try {
+                    const [secSnap, themeSnap, listsSnap] = await Promise.all([
+                        getDoc(settingsDocRef),
+                        themeDocRef ? getDoc(themeDocRef) : Promise.resolve(null),
+                        getDocs(listsCollectionRef)
+                    ]);
+
+                    cloudPinHash = (secSnap.exists() && secSnap.data().pinHash) ? secSnap.data().pinHash : null;
+                    isPinLoadedFromCloud = true;
+
+                    if (themeSnap && themeSnap.exists() && typeof themeSnap.data().darkMode === 'boolean') {
+                        hasCloudThemePreference = true;
+                        const cloudDark = themeSnap.data().darkMode;
+                        if (cloudDark !== isDarkMode) {
+                            applyDarkModeState(cloudDark);
                         }
                     }
-                }
 
-                draw() {
-                    ctx.beginPath();
-                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-                    ctx.fillStyle = this.color;
-                    ctx.fill();
-                    ctx.lineWidth = 1;
-                    ctx.strokeStyle = this.strokeColor;
-                    ctx.stroke();
-                }
-            }
+                    const items = [];
+                    listsSnap.forEach((docSnap) => {
+                        const data = docSnap.data();
+                        items.push({
+                            id: docSnap.id,
+                            name: sanitizeDisplayName(data.name) || 'قائمة بدون اسم',
+                            type: data.type === 'open' ? 'open' : 'budget',
+                            initialBudget: Math.abs(Number(data.initialBudget || 0)),
+                            entries: Array.isArray(data.entries)
+                                ? data.entries.map(e => ({
+                                    ...e,
+                                    amount: Math.abs(Number(e.amount || 0)),
+                                    note: sanitizeDisplayName(e.note || ''),
+                                    copyMessage: e.copyMessage ? extractPlainSpeechOnly(e.copyMessage) : ''
+                                }))
+                                : [],
+                            createdAt: data.createdAt || new Date().toISOString()
+                        });
+                    });
 
-            function initCircles() {
-                circles = [];
-                const count = Math.min(Math.floor((width * height) / 45000), 22);
-                for (let i = 0; i < count; i++) {
-                    circles.push(new SoftCircle());
-                }
-            }
+                    items.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
-            function animate() {
-                ctx.clearRect(0, 0, width, height);
-                circles.forEach(c => {
-                    c.update();
-                    c.draw();
+                    const prevSig = buildListsSignature(cachedLists);
+                    const nextSig = buildListsSignature(items);
+                    cachedLists = items;
+                    setCloudStatus('connected');
+
+                    if (forceRender || prevSig !== nextSig) {
+                        if (currentListId) {
+                            await openListDetail(currentListId);
+                        } else {
+                            await renderListsView();
+                        }
+                    }
+                } catch (error) {
+                    console.error('Firestore poll error:', error);
+                    setCloudStatus('error');
+                    isPinLoadedFromCloud = true;
+                } finally {
+                    isSyncingNow = false;
+                }
+            },
+
+            startRealtimeSync() {
+                this.pullCloudOnce(true);
+                if (syncTimerId) clearInterval(syncTimerId);
+                syncTimerId = setInterval(() => {
+                    this.pullCloudOnce(false);
+                }, 500);
+            },
+
+            async clearAllLists() {
+                if (!db) return;
+                const ids = cachedLists.map(l => l.id);
+                for (const id of ids) {
+                    await deleteDoc(doc(db, 'doyoon_lists', id));
+                }
+                cachedLists = [];
+                await this.pullCloudOnce(true);
+            },
+
+            async resetToSamples() {
+                if (!db) return;
+                const samples = getDefaultSampleLists();
+                for (const sample of samples) {
+                    await setDoc(doc(db, 'doyoon_lists', sample.id), sample);
+                }
+                await this.pullCloudOnce(true);
+            },
+
+            async getLists() {
+                return cachedLists;
+            },
+
+            async createList({ name, type, initialBudget = 0 }) {
+                if (!db) return null;
+                const newId = 'lst_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6);
+                const cleanName = sanitizeDisplayName(name) || 'قائمة بدون اسم';
+                const cleanBudget = Math.abs(parseFloat(initialBudget) || 0);
+                const newList = {
+                    id: newId,
+                    name: cleanName,
+                    type: type === 'open' ? 'open' : 'budget',
+                    initialBudget: cleanBudget,
+                    entries: [],
+                    createdAt: new Date().toISOString()
+                };
+                await setDoc(doc(db, 'doyoon_lists', newId), newList);
+                cachedLists = [newList, ...cachedLists];
+                await renderListsView();
+                return newList;
+            },
+
+            async deleteList(listId) {
+                if (!db) return;
+                await deleteDoc(doc(db, 'doyoon_lists', listId));
+                cachedLists = cachedLists.filter(l => l.id !== listId);
+            },
+
+            async updateList(listId, { name, type, initialBudget = 0 }) {
+                if (!db) return null;
+                const list = cachedLists.find(l => l.id === listId);
+                if (!list) return null;
+                const updatedFields = {
+                    name: sanitizeDisplayName(name) || list.name,
+                    type: type === 'open' ? 'open' : 'budget',
+                    initialBudget: Math.abs(parseFloat(initialBudget) || 0)
+                };
+                await updateDoc(doc(db, 'doyoon_lists', listId), updatedFields);
+                cachedLists = cachedLists.map(l => l.id === listId ? { ...l, ...updatedFields } : l);
+                return { ...list, ...updatedFields };
+            },
+
+            async resetListEntries(listId) {
+                if (!db) return null;
+                const list = cachedLists.find(l => l.id === listId);
+                if (!list) return null;
+                await updateDoc(doc(db, 'doyoon_lists', listId), { entries: [] });
+                cachedLists = cachedLists.map(l => l.id === listId ? { ...l, entries: [] } : l);
+                return { ...list, entries: [] };
+            },
+
+            async addTransaction(listId, { amount, note = '', dateStr = '', copyMessage = '' }) {
+                if (!db) return null;
+                const list = cachedLists.find(l => l.id === listId);
+                if (!list) return null;
+                const entryDateISO = dateStr ? buildISOFromDateInput(dateStr) : new Date().toISOString();
+                const newEntry = {
+                    id: 'ent_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
+                    amount: Math.abs(parseFloat(amount) || 0),
+                    note: sanitizeDisplayName(note),
+                    copyMessage: extractPlainSpeechOnly(copyMessage),
+                    createdAt: entryDateISO
+                };
+                const updatedEntries = [newEntry, ...list.entries];
+                updatedEntries.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+                await updateDoc(doc(db, 'doyoon_lists', listId), { entries: updatedEntries });
+                cachedLists = cachedLists.map(l => l.id === listId ? { ...l, entries: updatedEntries } : l);
+                return { ...list, entries: updatedEntries };
+            },
+
+            async updateTransaction(listId, entryId, { amount, note = '', dateStr = '', copyMessage = '' }) {
+                if (!db) return null;
+                const list = cachedLists.find(l => l.id === listId);
+                if (!list) return null;
+                const updatedEntries = list.entries.map(e => {
+                    if (e.id !== entryId) return e;
+                    return {
+                        ...e,
+                        amount: Math.abs(parseFloat(amount) || 0),
+                        note: sanitizeDisplayName(note),
+                        copyMessage: extractPlainSpeechOnly(copyMessage),
+                        createdAt: dateStr ? buildISOFromDateInput(dateStr, e.createdAt) : e.createdAt
+                    };
                 });
-                requestAnimationFrame(animate);
+                updatedEntries.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+                await updateDoc(doc(db, 'doyoon_lists', listId), { entries: updatedEntries });
+                cachedLists = cachedLists.map(l => l.id === listId ? { ...l, entries: updatedEntries } : l);
+                return { ...list, entries: updatedEntries };
+            },
+
+            async deleteTransaction(listId, entryId) {
+                if (!db) return null;
+                const list = cachedLists.find(l => l.id === listId);
+                if (!list) return null;
+                const updatedEntries = list.entries.filter(e => e.id !== entryId);
+                await updateDoc(doc(db, 'doyoon_lists', listId), { entries: updatedEntries });
+                cachedLists = cachedLists.map(l => l.id === listId ? { ...l, entries: updatedEntries } : l);
+                return { ...list, entries: updatedEntries };
+            }
+        };
+
+        let isEditMode = false;
+        let isDarkMode = false;
+        let enteredPin = '';
+        let currentListId = null;
+        let pendingDeleteListId = null;
+        let listSearchQuery = '';
+        let listTypeFilter = 'all';
+        let entriesSearchQuery = '';
+
+        function applyDarkModeState(enabled) {
+            isDarkMode = Boolean(enabled);
+            document.documentElement.classList.toggle('dark', isDarkMode);
+            const moonIcon = document.getElementById('moonIcon');
+            const sunIcon = document.getElementById('sunIcon');
+            const themeMeta = document.getElementById('themeColorMeta');
+            if (moonIcon) moonIcon.classList.toggle('hidden', isDarkMode);
+            if (sunIcon) sunIcon.classList.toggle('hidden', !isDarkMode);
+            if (themeMeta) themeMeta.setAttribute('content', isDarkMode ? '#051F1D' : '#F7F3E8');
+        }
+
+        async function toggleDarkMode() {
+            const nextState = !isDarkMode;
+            hasCloudThemePreference = true;
+            applyDarkModeState(nextState);
+            showToast(nextState ? 'تم تفعيل الوضع الليلي ومزامنته' : 'تم تفعيل الوضع النهاري ومزامنته');
+            if (themeDocRef) {
+                try {
+                    await setDoc(themeDocRef, {
+                        darkMode: nextState,
+                        updatedAt: new Date().toISOString()
+                    }, { merge: true });
+                } catch (err) {
+                    console.error('Theme cloud sync error:', err);
+                }
+            }
+        }
+
+        function getTodayDateInputValue() {
+            const now = new Date();
+            const offset = now.getTimezoneOffset();
+            const local = new Date(now.getTime() - offset * 60 * 1000);
+            return local.toISOString().split('T')[0];
+        }
+
+        function toDateInputValue(isoString) {
+            const d = new Date(isoString);
+            if (isNaN(d.getTime())) return getTodayDateInputValue();
+            const offset = d.getTimezoneOffset();
+            const local = new Date(d.getTime() - offset * 60 * 1000);
+            return local.toISOString().split('T')[0];
+        }
+
+        function buildISOFromDateInput(dateStr, fallbackISO = null) {
+            const [y, m, d] = dateStr.split('-').map(Number);
+            const base = fallbackISO ? new Date(fallbackISO) : new Date();
+            base.setFullYear(y, m - 1, d);
+            return base.toISOString();
+        }
+
+        function syncEditModeUI() {
+            const lockedIcon = document.getElementById('lockedIcon');
+            const unlockedIcon = document.getElementById('unlockedIcon');
+            const lockStatusBadge = document.getElementById('lockStatusBadge');
+            const clearAllDataHeaderBtn = document.getElementById('clearAllDataHeaderBtn');
+            const changePinHeaderBtn = document.getElementById('changePinHeaderBtn');
+            const headerEditListBtn = document.getElementById('headerEditListBtn');
+            const fabContainer = document.getElementById('fabContainer');
+            const emptyCreateBtn = document.getElementById('emptyCreateBtn');
+            const emptyStateDesc = document.getElementById('emptyStateDesc');
+            const addEntryForm = document.getElementById('addEntryForm');
+            const deleteListWrapper = document.getElementById('deleteListWrapper');
+
+            if (isEditMode) {
+                lockedIcon.classList.add('hidden');
+                unlockedIcon.classList.remove('hidden');
+                lockStatusBadge.textContent = 'تعديل';
+                lockStatusBadge.className = 'text-xs font-bold text-[#1A5A54] dark:text-[#E3B23C]';
+                changePinHeaderBtn.classList.remove('hidden');
+                emptyCreateBtn.classList.remove('hidden');
+                emptyStateDesc.textContent = 'ابدأ بإنشاء قائمة جديدة لإلتزامات عبدالرحمن الغامدي أو إلتزامات عبدالرحمن باطوق.';
+
+                if (currentListId === null) {
+                    clearAllDataHeaderBtn.classList.remove('hidden');
+                    headerEditListBtn.classList.add('hidden');
+                    fabContainer.classList.remove('hidden');
+                } else {
+                    clearAllDataHeaderBtn.classList.add('hidden');
+                    headerEditListBtn.classList.remove('hidden');
+                    fabContainer.classList.add('hidden');
+                    addEntryForm.classList.remove('hidden');
+                    deleteListWrapper.classList.remove('hidden');
+                }
+            } else {
+                lockedIcon.classList.remove('hidden');
+                unlockedIcon.classList.add('hidden');
+                lockStatusBadge.textContent = 'قراءة';
+                lockStatusBadge.className = 'text-xs font-bold text-[#07332F] dark:text-[#F7F3E8]';
+                clearAllDataHeaderBtn.classList.add('hidden');
+                changePinHeaderBtn.classList.add('hidden');
+                headerEditListBtn.classList.add('hidden');
+                fabContainer.classList.add('hidden');
+                emptyCreateBtn.classList.add('hidden');
+                emptyStateDesc.textContent = 'الموقع حالياً في وضع القراءة فقط. اضغط على زر القفل في الأعلى لفتح وضع التعديل.';
+                addEntryForm.classList.add('hidden');
+                deleteListWrapper.classList.add('hidden');
+            }
+        }
+
+        function handleLockButtonClick() {
+            if (isEditMode) {
+                isEditMode = false;
+                syncEditModeUI();
+                if (currentListId) openListDetail(currentListId);
+                else renderListsView();
+                showToast('تم قفل التعديل');
+            } else {
+                openPinModal();
+            }
+        }
+
+        function openPinModal() {
+            if (!isPinLoadedFromCloud) {
+                showToast('جاري التحقق من الاتصال بالسحابة...');
+                return;
+            }
+            enteredPin = '';
+            updatePinDots();
+            const titleEl = document.querySelector('#pinModalCard h3');
+            const subEl = document.querySelector('#pinModalCard p');
+            if (!cloudPinHash) {
+                if (titleEl) titleEl.textContent = 'تعيين رمز PIN لأول مرة';
+                if (subEl) subEl.textContent = 'اختر 4 أرقام لحفظها في السحابة';
+            } else {
+                if (titleEl) titleEl.textContent = 'فتح وضع التعديل';
+                if (subEl) subEl.textContent = 'أدخل رمز PIN المكون من 4 أرقام';
+            }
+            document.getElementById('pinErrorMsg').classList.add('hidden');
+            document.getElementById('pinModal').classList.remove('hidden');
+        }
+
+        function closePinModal() {
+            enteredPin = '';
+            document.getElementById('pinModal').classList.add('hidden');
+        }
+
+        function handlePinBackdropClick(event) {
+            if (event.target.id === 'pinModal') closePinModal();
+        }
+
+        function pressPinDigit(digit) {
+            if (enteredPin.length >= 4) return;
+            document.getElementById('pinErrorMsg').classList.add('hidden');
+            enteredPin += digit;
+            updatePinDots();
+            if (enteredPin.length === 4) setTimeout(verifyPinCode, 120);
+        }
+
+        function backspacePinDigit() {
+            if (enteredPin.length > 0) {
+                enteredPin = enteredPin.slice(0, -1);
+                updatePinDots();
+            }
+        }
+
+        function clearPinInput() {
+            enteredPin = '';
+            document.getElementById('pinErrorMsg').classList.add('hidden');
+            updatePinDots();
+        }
+
+        function updatePinDots() {
+            for (let i = 0; i < 4; i++) {
+                const dot = document.getElementById(`pinDot${i}`);
+                if (i < enteredPin.length) {
+                    dot.classList.add('bg-[#1A5A54]', 'border-[#1A5A54]', 'scale-110');
+                    dot.classList.remove('border-slate-300');
+                } else {
+                    dot.classList.remove('bg-[#1A5A54]', 'border-[#1A5A54]', 'scale-110');
+                    dot.classList.add('border-slate-300');
+                }
+            }
+        }
+
+        async function verifyPinCode() {
+            try {
+                const inputHash = await hashPinCode(enteredPin);
+                if (!cloudPinHash) {
+                    if (settingsDocRef) {
+                        await setDoc(settingsDocRef, { pinHash: inputHash, updatedAt: new Date().toISOString() });
+                    }
+                    cloudPinHash = inputHash;
+                    isEditMode = true;
+                    closePinModal();
+                    syncEditModeUI();
+                    if (currentListId) await openListDetail(currentListId);
+                    else await renderListsView();
+                    showToast('تم حفظ الرمز وفتح التعديل');
+                    return;
+                }
+
+                if (inputHash === cloudPinHash) {
+                    isEditMode = true;
+                    closePinModal();
+                    syncEditModeUI();
+                    if (currentListId) await openListDetail(currentListId);
+                    else await renderListsView();
+                    showToast('تم فتح القفل — وضع التعديل مفعل');
+                } else {
+                    const dotsContainer = document.getElementById('pinDotsContainer');
+                    dotsContainer.classList.remove('animate-shake');
+                    void dotsContainer.offsetWidth;
+                    dotsContainer.classList.add('animate-shake');
+                    document.getElementById('pinErrorMsg').classList.remove('hidden');
+                    enteredPin = '';
+                    updatePinDots();
+                }
+            } catch (err) {
+                console.error('PIN verification error:', err);
+                showToast('حدث خطأ أثناء التحقق');
+                enteredPin = '';
+                updatePinDots();
+            }
+        }
+
+        function openChangePinModal() {
+            if (!isEditMode) return;
+            document.getElementById('changePinForm').reset();
+            document.getElementById('changePinError').classList.add('hidden');
+            document.getElementById('changePinModal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('newPinInput').focus(), 100);
+        }
+
+        function closeChangePinModal() {
+            document.getElementById('changePinModal').classList.add('hidden');
+        }
+
+        async function handleSaveNewPin(e) {
+            e.preventDefault();
+            if (!isEditMode) return;
+            const newPin = document.getElementById('newPinInput').value.trim();
+            const confirmPin = document.getElementById('confirmNewPinInput').value.trim();
+            const errorEl = document.getElementById('changePinError');
+
+            if (!/^[0-9]{4}$/.test(newPin)) {
+                errorEl.textContent = 'يجب أن يتكون الرمز من 4 أرقام';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+            if (newPin !== confirmPin) {
+                errorEl.textContent = 'الرمزان غير متطابقين';
+                errorEl.classList.remove('hidden');
+                return;
             }
 
-            window.addEventListener('resize', resize);
-            resize();
-            animate();
+            try {
+                const newHash = await hashPinCode(newPin);
+                if (settingsDocRef) {
+                    await setDoc(settingsDocRef, { pinHash: newHash, updatedAt: new Date().toISOString() });
+                }
+                cloudPinHash = newHash;
+                closeChangePinModal();
+                showToast('تم تحديث رمز PIN بنجاح');
+            } catch (err) {
+                errorEl.textContent = 'تعذر الحفظ في السحابة';
+                errorEl.classList.remove('hidden');
+            }
+        }
+
+        function formatMoney(num) {
+            const absVal = Math.abs(Number(num) || 0);
+            return absVal.toLocaleString('en-US', {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 2
+            }) + ' ر.س';
+        }
+
+        function formatRemainingMoney(num) {
+            const val = Number(num) || 0;
+            if (val === 0) return '-0 ر.س';
+            return `-${formatMoney(Math.abs(val))}`;
+        }
+
+        function formatDateTime(isoString) {
+            return new Date(isoString).toLocaleDateString('ar-SA', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+            });
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-2');
+            }, 2400);
+        }
+
+        function calculateListStats(list) {
+            const totalEntries = list.entries.reduce((sum, item) => sum + Math.abs(Number(item.amount) || 0), 0);
+            const baseBudget = Math.abs(Number(list.initialBudget) || 0);
+            const remaining = baseBudget > 0 ? (baseBudget - totalEntries) : totalEntries;
+            const percentUsed = baseBudget > 0 ? Math.min(100, Math.max(0, (totalEntries / baseBudget) * 100)) : 0;
+            return {
+                totalSpent: totalEntries,
+                remaining: remaining,
+                percentUsed: percentUsed,
+                isOverBudget: baseBudget > 0 && remaining < 0
+            };
+        }
+
+        function handleListSearch(val) {
+            listSearchQuery = val.trim().toLowerCase();
+            document.getElementById('clearListsSearchBtn').classList.toggle('hidden', !listSearchQuery);
+            renderListsView();
+        }
+
+        function clearListSearch() {
+            listSearchQuery = '';
+            document.getElementById('listsSearchInput').value = '';
+            document.getElementById('clearListsSearchBtn').classList.add('hidden');
+            renderListsView();
+        }
+
+        function setListFilter(type) {
+            listTypeFilter = type;
+            const styles = {
+                all: {
+                    active: 'px-4 py-2 rounded-full text-xs font-bold bg-[#07332F] text-[#F7F3E8] transition whitespace-nowrap',
+                    inactive: 'px-4 py-2 rounded-full text-xs font-bold bg-[#F4EFE1] text-[#07332F] border border-[#DFD6BE] hover:bg-[#EAE2CC] transition whitespace-nowrap'
+                },
+                budget: {
+                    active: 'px-4 py-2 rounded-full text-xs font-bold bg-[#E3B23C] text-[#07332F] transition whitespace-nowrap',
+                    inactive: 'px-4 py-2 rounded-full text-xs font-bold bg-[#F4EFE1] text-[#07332F] border border-[#E3B23C] hover:bg-[#F5EEDB] transition whitespace-nowrap'
+                },
+                open: {
+                    active: 'px-4 py-2 rounded-full text-xs font-bold bg-[#1A5A54] text-[#F7F3E8] transition whitespace-nowrap',
+                    inactive: 'px-4 py-2 rounded-full text-xs font-bold bg-[#F4EFE1] text-[#1A5A54] border border-[#C5DBD8] hover:bg-[#E7F0EE] transition whitespace-nowrap'
+                }
+            };
+            ['all', 'budget', 'open'].forEach(key => {
+                document.getElementById(`filterBtn_${key}`).className = key === type ? styles[key].active : styles[key].inactive;
+            });
+            renderListsView();
+        }
+
+        async function renderListsView() {
+            const allLists = await DataService.getLists();
+            const container = document.getElementById('listsContainer');
+            const emptyState = document.getElementById('emptyState');
+            const searchFilterBar = document.getElementById('listsSearchFilterBar');
+            const sectionHeroesGrid = document.getElementById('sectionHeroesGrid');
+            const ghamdiHeroCard = document.getElementById('ghamdiHeroCard');
+            const batooqHeroCard = document.getElementById('batooqHeroCard');
+
+            updateGlobalSummary(allLists);
+
+            if (allLists.length === 0) {
+                if (sectionHeroesGrid) sectionHeroesGrid.classList.add('hidden');
+                searchFilterBar.classList.add('hidden');
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+                return;
+            }
+
+            if (sectionHeroesGrid) {
+                sectionHeroesGrid.classList.remove('hidden');
+                if (listTypeFilter === 'budget') {
+                    ghamdiHeroCard.classList.remove('hidden', 'opacity-60');
+                    batooqHeroCard.classList.remove('hidden');
+                    batooqHeroCard.classList.add('opacity-60');
+                } else if (listTypeFilter === 'open') {
+                    batooqHeroCard.classList.remove('hidden', 'opacity-60');
+                    ghamdiHeroCard.classList.remove('hidden');
+                    ghamdiHeroCard.classList.add('opacity-60');
+                } else {
+                    ghamdiHeroCard.classList.remove('hidden', 'opacity-60');
+                    batooqHeroCard.classList.remove('hidden', 'opacity-60');
+                }
+            }
+
+            searchFilterBar.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+            emptyState.classList.remove('flex');
+
+            const filteredLists = allLists.filter(list => {
+                const matchesType = listTypeFilter === 'all' || list.type === listTypeFilter;
+                const matchesQuery = !listSearchQuery || list.name.toLowerCase().includes(listSearchQuery);
+                return matchesType && matchesQuery;
+            });
+
+            if (filteredLists.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 px-4 rounded-3xl surface-card">
+                        <p class="text-sm font-bold text-slate-700">لا توجد قوائم مطابقة لبحثك</p>
+                        <p class="text-xs text-slate-500 mt-1">جرّب تغيير كلمة البحث أو التصفية</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filteredLists.map(list => {
+                const stats = calculateListStats(list);
+                const isGhamdi = list.type === 'budget';
+                const partyLabel = isGhamdi ? 'عبدالرحمن الغامدي' : 'عبدالرحمن باطوق';
+                const cardClass = isGhamdi ? 'ghamdi-card' : 'batooq-card';
+                const pillClass = isGhamdi
+                    ? 'bg-[#FDF6E2] text-[#07332F] border border-[#E3B23C]'
+                    : 'bg-[#E7F0EE] text-[#07332F] border border-[#C5DBD8]';
+                const progressColor = stats.isOverBudget ? 'bg-rose-600' : (isGhamdi ? 'bg-[#E3B23C]' : 'bg-[#1A5A54]');
+                const cleanName = sanitizeDisplayName(list.name);
+
+                const editActionsHtml = isEditMode ? `
+                    <div class="flex items-center gap-2 pt-3 mt-3 border-t border-slate-100 justify-end" onclick="event.stopPropagation()">
+                        <button type="button" onclick="openEditListModal('${list.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition flex items-center gap-1">
+                            <span>تعديل</span>
+                        </button>
+                        <button type="button" onclick="openDeleteConfirm('${list.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 transition flex items-center gap-1">
+                            <span>حذف</span>
+                        </button>
+                    </div>
+                ` : '';
+
+                return `
+                    <div onclick="openListDetail('${list.id}')" class="cursor-pointer group rounded-3xl p-4 sm:p-5 ${cardClass} hover:-translate-y-0.5 transition-all space-y-3">
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center gap-2 flex-wrap mb-1">
+                                    <h3 class="text-base sm:text-lg font-extrabold text-slate-900 truncate">${escapeHtml(cleanName)}</h3>
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${pillClass}">${partyLabel}</span>
+                                </div>
+                                <div class="text-[11px] font-medium text-slate-500">
+                                    ${list.entries.length} دفعات • الأصل: <strong class="font-num text-slate-800" dir="ltr">${formatMoney(list.initialBudget)}</strong>
+                                </div>
+                            </div>
+                            <div class="text-left shrink-0 bg-rose-50/90 px-3 py-2 rounded-2xl border border-rose-200/80">
+                                <span class="block text-[10px] font-bold text-rose-700">المتبقي</span>
+                                <span class="text-sm sm:text-base font-num font-black text-rose-800" dir="ltr">${formatRemainingMoney(stats.remaining)}</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-100">
+                            <div class="flex items-center gap-2 text-xs">
+                                <span class="font-bold text-emerald-800 bg-emerald-50 border border-emerald-200/80 px-2.5 py-1 rounded-xl font-num" dir="ltr">
+                                    المسدد: ${formatMoney(stats.totalSpent)}
+                                </span>
+                                <span class="font-num font-bold text-slate-600">${Math.round(stats.percentUsed)}%</span>
+                            </div>
+                            <div class="w-28 sm:w-36 h-2 rounded-full bg-slate-100 overflow-hidden shrink-0">
+                                <div class="h-full ${progressColor} rounded-full transition-all duration-300" style="width: ${stats.percentUsed}%"></div>
+                            </div>
+                        </div>
+                        ${editActionsHtml}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function updateGlobalSummary(allLists) {
+            let ghamdiCount = 0;
+            let ghamdiBase = 0;
+            let ghamdiRemaining = 0;
+            let ghamdiPaid = 0;
+
+            let batooqCount = 0;
+            let batooqBase = 0;
+            let batooqRemaining = 0;
+            let batooqPaid = 0;
+
+            allLists.forEach(list => {
+                const stats = calculateListStats(list);
+                const base = Math.abs(Number(list.initialBudget || 0));
+
+                if (list.type === 'budget') {
+                    ghamdiCount++;
+                    ghamdiBase += base;
+                    ghamdiRemaining += stats.remaining;
+                    ghamdiPaid += stats.totalSpent;
+                } else {
+                    batooqCount++;
+                    batooqBase += base;
+                    batooqRemaining += stats.remaining;
+                    batooqPaid += stats.totalSpent;
+                }
+            });
+
+            const ghamdiRemEl = document.getElementById('ghamdiHeroRemaining');
+            if (ghamdiRemEl) {
+                ghamdiRemEl.textContent = formatRemainingMoney(ghamdiRemaining);
+                document.getElementById('ghamdiHeroPaid').textContent = formatMoney(ghamdiPaid);
+                document.getElementById('ghamdiHeroCount').textContent = `${ghamdiCount}`;
+                document.getElementById('ghamdiHeroBase').textContent = formatMoney(ghamdiBase);
+
+                document.getElementById('batooqHeroRemaining').textContent = formatRemainingMoney(batooqRemaining);
+                document.getElementById('batooqHeroPaid').textContent = formatMoney(batooqPaid);
+                document.getElementById('batooqHeroCount').textContent = `${batooqCount}`;
+                document.getElementById('batooqHeroBase').textContent = formatMoney(batooqBase);
+            }
+        }
+
+        async function openListDetail(listId) {
+            const lists = await DataService.getLists();
+            const list = lists.find(l => l.id === listId);
+            if (!list) {
+                navigateToHome();
+                return;
+            }
+
+            currentListId = listId;
+
+            document.getElementById('listsView').classList.add('hidden');
+            document.getElementById('detailView').classList.remove('hidden');
+            document.getElementById('backBtn').classList.remove('hidden');
+            document.getElementById('brandLogoMark').classList.add('hidden');
+
+            const isGhamdi = list.type === 'budget';
+            const cleanName = sanitizeDisplayName(list.name);
+            document.getElementById('headerTitle').textContent = cleanName;
+            document.getElementById('headerSubtitle').textContent = isGhamdi
+                ? 'إلتزامات عبدالرحمن الغامدي'
+                : 'إلتزامات عبدالرحمن باطوق';
+
+            const stats = calculateListStats(list);
+            const summaryCard = document.getElementById('detailSummaryCard');
+            const partyLabel = isGhamdi ? 'إلتزامات عبدالرحمن الغامدي' : 'إلتزامات عبدالرحمن باطوق';
+            const cardClass = isGhamdi ? 'rounded-3xl p-5 ghamdi-card space-y-4' : 'rounded-3xl p-5 batooq-card space-y-4';
+            const pillClass = isGhamdi ? 'bg-[#E3B23C] text-[#07332F]' : 'bg-[#07332F] text-[#F7F3E8]';
+            const barColor = stats.isOverBudget ? 'bg-rose-600' : (isGhamdi ? 'bg-[#E3B23C]' : 'bg-[#1A5A54]');
+
+            summaryCard.className = cardClass;
+            summaryCard.innerHTML = `
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <span class="px-3 py-1 rounded-full text-xs font-bold ${pillClass}">${partyLabel}</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-num font-bold bg-slate-50 border border-slate-200 text-slate-700" dir="ltr">الأصل: ${formatMoney(list.initialBudget)}</span>
+                </div>
+                <div class="grid grid-cols-2 gap-3 pt-1">
+                    <div class="p-3.5 rounded-2xl bg-rose-50/95 border border-rose-200/90">
+                        <div class="text-[11px] font-bold text-rose-700">المتبقي من الالتزام</div>
+                        <div class="text-xl font-num font-black text-rose-800 mt-0.5" dir="ltr">${formatRemainingMoney(stats.remaining)}</div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-emerald-50/95 border border-emerald-200/90">
+                        <div class="text-[11px] font-bold text-emerald-800">إجمالي المسدد</div>
+                        <div class="text-xl font-num font-black text-emerald-800 mt-0.5" dir="ltr">${formatMoney(stats.totalSpent)}</div>
+                    </div>
+                </div>
+                <div class="space-y-1.5">
+                    <div class="flex justify-between text-xs font-bold text-slate-600">
+                        <span>نسبة السداد</span>
+                        <span class="font-num text-emerald-800">${Math.round(stats.percentUsed)}%</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+                        <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${stats.percentUsed}%"></div>
+                    </div>
+                </div>
+            `;
+
+            const entryModeHint = document.getElementById('entryModeHint');
+            entryModeHint.textContent = 'يُخصم من الالتزام';
+            entryModeHint.className = isGhamdi
+                ? 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FDF6E2] text-[#07332F] border border-[#E3B23C]/50'
+                : 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#E7F0EE] text-[#07332F] border border-[#C5DBD8]';
+
+            const entryDateEl = document.getElementById('entryDate');
+            if (entryDateEl && !entryDateEl.value) {
+                entryDateEl.value = getTodayDateInputValue();
+            }
+
+            renderEntriesList(list);
+            syncEditModeUI();
+        }
+
+        function handleEntriesSearch(val) {
+            entriesSearchQuery = val.trim().toLowerCase();
+            document.getElementById('clearEntriesSearchBtn').classList.toggle('hidden', !entriesSearchQuery);
+            refreshCurrentListEntries();
+        }
+
+        function clearEntriesSearch() {
+            entriesSearchQuery = '';
+            document.getElementById('entriesSearchInput').value = '';
+            document.getElementById('clearEntriesSearchBtn').classList.add('hidden');
+            refreshCurrentListEntries();
+        }
+
+        async function refreshCurrentListEntries() {
+            if (!currentListId) return;
+            const lists = await DataService.getLists();
+            const list = lists.find(l => l.id === currentListId);
+            if (list) renderEntriesList(list);
+        }
+
+        function renderEntriesList(list) {
+            const container = document.getElementById('entriesContainer');
+            const countEl = document.getElementById('entriesCount');
+
+            const filteredEntries = list.entries.filter(entry => {
+                if (!entriesSearchQuery) return true;
+                const noteMatch = (entry.note || '').toLowerCase().includes(entriesSearchQuery);
+                const msgMatch = (entry.copyMessage || '').toLowerCase().includes(entriesSearchQuery);
+                const amountMatch = String(entry.amount).includes(entriesSearchQuery);
+                const dateMatch = formatDateTime(entry.createdAt).includes(entriesSearchQuery) || toDateInputValue(entry.createdAt).includes(entriesSearchQuery);
+                return noteMatch || msgMatch || amountMatch || dateMatch;
+            });
+
+            countEl.textContent = `${filteredEntries.length} من ${list.entries.length}`;
+
+            if (filteredEntries.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 px-4 rounded-3xl surface-card">
+                        <p class="text-xs font-bold text-slate-500">
+                            ${list.entries.length === 0 ? 'لا توجد دفعات مسجلة في هذه القائمة بعد' : 'لا توجد دفعات مطابقة لبحثك'}
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filteredEntries.map(entry => {
+                const hasMessage = Boolean(entry.copyMessage && entry.copyMessage.trim());
+                const plainSpeech = hasMessage ? extractPlainSpeechOnly(entry.copyMessage) : '';
+                const cleanNote = sanitizeDisplayName(entry.note) || 'دفعة سداد التزام';
+
+                const messageBoxHtml = hasMessage ? `
+                    <div class="mt-3 p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-start justify-between gap-2.5">
+                        <p class="text-xs text-slate-700 whitespace-pre-wrap break-words leading-relaxed flex-1">${escapeHtml(plainSpeech)}</p>
+                        <button type="button" onclick="copySavedEntryMessage('${entry.id}')" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-[#07332F] hover:bg-[#1A5A54] text-[#F7F3E8] text-[11px] font-bold transition flex items-center gap-1" title="نسخ الكلام">
+                            <svg class="w-3.5 h-3.5 text-[#E3B23C]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                            </svg>
+                            <span>نسخ</span>
+                        </button>
+                    </div>
+                ` : '';
+
+                const actionsHtml = isEditMode ? `
+                    <div class="flex items-center gap-1 mr-2">
+                        <button type="button" onclick="openEditEntryModal('${entry.id}')" class="p-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition" title="تعديل">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                            </svg>
+                        </button>
+                        <button type="button" onclick="handleDeleteEntry('${entry.id}')" class="p-1.5 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100 transition" title="حذف">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                            </svg>
+                        </button>
+                    </div>
+                ` : '';
+
+                return `
+                    <div class="p-4 rounded-3xl surface-card">
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="min-w-0 space-y-0.5">
+                                <div class="text-sm font-bold text-slate-900 truncate">${escapeHtml(cleanNote)}</div>
+                                <div class="text-[11px] text-slate-400">${formatDateTime(entry.createdAt)}</div>
+                            </div>
+                            <div class="flex items-center shrink-0">
+                                <span class="text-xs sm:text-sm font-num font-extrabold px-3 py-1 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200" dir="ltr">${formatMoney(entry.amount)}</span>
+                                ${actionsHtml}
+                            </div>
+                        </div>
+                        ${messageBoxHtml}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function navigateToHome() {
+            currentListId = null;
+            document.getElementById('detailView').classList.add('hidden');
+            document.getElementById('listsView').classList.remove('hidden');
+            document.getElementById('backBtn').classList.add('hidden');
+            document.getElementById('brandLogoMark').classList.remove('hidden');
+            document.getElementById('headerTitle').textContent = 'Doyoon';
+            document.getElementById('headerSubtitle').textContent = 'محفظة إدارة الالتزامات والسداد';
+            renderListsView();
+            syncEditModeUI();
+        }
+
+        function openCreateModal() {
+            if (!isEditMode) return;
+            document.getElementById('createListForm').reset();
+            toggleBudgetField();
+            document.getElementById('createModal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('listNameInput').focus(), 100);
+        }
+
+        function closeCreateModal() {
+            document.getElementById('createModal').classList.add('hidden');
+        }
+
+        function toggleBudgetField() {
+            document.getElementById('budgetFieldWrapper').classList.remove('hidden');
+            document.getElementById('listBudgetInput').required = true;
+        }
+
+        async function handleCreateList(e) {
+            e.preventDefault();
+            if (!isEditMode) return;
+            const name = document.getElementById('listNameInput').value;
+            const type = document.querySelector('input[name="listType"]:checked').value;
+            const initialBudget = document.getElementById('listBudgetInput').value || 0;
+            await DataService.createList({ name, type, initialBudget });
+            closeCreateModal();
+            await renderListsView();
+            showToast('تم إنشاء القائمة بنجاح');
+        }
+
+        async function openEditListModal(listId) {
+            if (!isEditMode || !listId) return;
+            const lists = await DataService.getLists();
+            const list = lists.find(l => l.id === listId);
+            if (!list) return;
+            document.getElementById('editListIdInput').value = list.id;
+            document.getElementById('editListNameInput').value = list.name;
+            const radio = document.querySelector(`input[name="editListType"][value="${list.type}"]`);
+            if (radio) radio.checked = true;
+            document.getElementById('editListBudgetInput').value = list.initialBudget || '';
+            toggleEditBudgetField();
+            document.getElementById('editListModal').classList.remove('hidden');
+        }
+
+        function closeEditListModal() {
+            document.getElementById('editListModal').classList.add('hidden');
+        }
+
+        function toggleEditBudgetField() {
+            document.getElementById('editBudgetFieldWrapper').classList.remove('hidden');
+            document.getElementById('editListBudgetInput').required = true;
+        }
+
+        async function handleUpdateList(e) {
+            e.preventDefault();
+            if (!isEditMode) return;
+            const listId = document.getElementById('editListIdInput').value;
+            const name = document.getElementById('editListNameInput').value;
+            const type = document.querySelector('input[name="editListType"]:checked').value;
+            const initialBudget = document.getElementById('editListBudgetInput').value || 0;
+            await DataService.updateList(listId, { name, type, initialBudget });
+            closeEditListModal();
+            if (currentListId === listId) await openListDetail(listId);
+            else await renderListsView();
+            showToast('تم تحديث القائمة');
+        }
+
+        function openDeleteConfirm(listId) {
+            if (!isEditMode || !listId) return;
+            pendingDeleteListId = listId;
+            document.getElementById('deleteModal').classList.remove('hidden');
+        }
+
+        function closeDeleteConfirm() {
+            pendingDeleteListId = null;
+            document.getElementById('deleteModal').classList.add('hidden');
+        }
+
+        async function confirmDeleteList() {
+            if (!isEditMode || !pendingDeleteListId) return;
+            const deletedId = pendingDeleteListId;
+            await DataService.deleteList(deletedId);
+            closeDeleteConfirm();
+            if (currentListId === deletedId) navigateToHome();
+            else await renderListsView();
+            showToast('تم حذف القائمة');
+        }
+
+        function openResetConfirm() {
+            if (!isEditMode || !currentListId) return;
+            document.getElementById('resetModal').classList.remove('hidden');
+        }
+
+        function closeResetConfirm() {
+            document.getElementById('resetModal').classList.add('hidden');
+        }
+
+        async function confirmResetList() {
+            if (!isEditMode || !currentListId) return;
+            await DataService.resetListEntries(currentListId);
+            closeResetConfirm();
+            await openListDetail(currentListId);
+            showToast('تم تصفير جميع عمليات القائمة');
+        }
+
+        async function handleAddEntry(e) {
+            e.preventDefault();
+            if (!isEditMode || !currentListId) return;
+            const amount = document.getElementById('entryAmount').value;
+            const note = document.getElementById('entryNote').value;
+            const dateStr = document.getElementById('entryDate').value;
+            const copyMessage = document.getElementById('entryCopyMessage').value;
+            await DataService.addTransaction(currentListId, { amount, note, dateStr, copyMessage });
+            document.getElementById('entryAmount').value = '';
+            document.getElementById('entryNote').value = '';
+            document.getElementById('entryCopyMessage').value = '';
+            document.getElementById('entryDate').value = getTodayDateInputValue();
+            await openListDetail(currentListId);
+            showToast('تم تسجيل الدفعة وخصمها من الالتزام');
+        }
+
+        async function openEditEntryModal(entryId) {
+            if (!isEditMode || !currentListId) return;
+            const lists = await DataService.getLists();
+            const list = lists.find(l => l.id === currentListId);
+            if (!list) return;
+            const entry = list.entries.find(e => e.id === entryId);
+            if (!entry) return;
+            document.getElementById('editEntryIdInput').value = entry.id;
+            document.getElementById('editEntryAmountInput').value = entry.amount;
+            document.getElementById('editEntryNoteInput').value = entry.note || '';
+            document.getElementById('editEntryDateInput').value = toDateInputValue(entry.createdAt);
+            document.getElementById('editEntryMessageInput').value = entry.copyMessage || '';
+            document.getElementById('editEntryModal').classList.remove('hidden');
+        }
+
+        function closeEditEntryModal() {
+            document.getElementById('editEntryModal').classList.add('hidden');
+        }
+
+        async function handleUpdateEntry(e) {
+            e.preventDefault();
+            if (!isEditMode || !currentListId) return;
+            const entryId = document.getElementById('editEntryIdInput').value;
+            const amount = document.getElementById('editEntryAmountInput').value;
+            const note = document.getElementById('editEntryNoteInput').value;
+            const dateStr = document.getElementById('editEntryDateInput').value;
+            const copyMessage = document.getElementById('editEntryMessageInput').value;
+            await DataService.updateTransaction(currentListId, entryId, { amount, note, dateStr, copyMessage });
+            closeEditEntryModal();
+            await openListDetail(currentListId);
+            showToast('تم تعديل العملية');
+        }
+
+        async function handleDeleteEntry(entryId) {
+            if (!isEditMode || !currentListId) return;
+            await DataService.deleteTransaction(currentListId, entryId);
+            await openListDetail(currentListId);
+            showToast('تم حذف العملية');
+        }
+
+        async function restoreSampleData() {
+            if (!isEditMode) return;
+            await DataService.resetToSamples();
+            await renderListsView();
+            showToast('تم استعادة القوائم التجريبية');
+        }
+
+        function openClearAllModal() {
+            if (!isEditMode) return;
+            document.getElementById('clearAllModal').classList.remove('hidden');
+        }
+
+        function closeClearAllModal() {
+            document.getElementById('clearAllModal').classList.add('hidden');
+        }
+
+        async function confirmClearAllData() {
+            if (!isEditMode) return;
+            await DataService.clearAllLists();
+            closeClearAllModal();
+            currentListId = null;
+            await renderListsView();
+            showToast('تم تصفير جميع بيانات الموقع');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closePinModal();
+                closeChangePinModal();
+                closeCreateModal();
+                closeEditListModal();
+                closeEditEntryModal();
+                closeDeleteConfirm();
+                closeResetConfirm();
+                closeClearAllModal();
+            }
+            const pinModal = document.getElementById('pinModal');
+            if (pinModal && !pinModal.classList.contains('hidden')) {
+                if (/^[0-9]$/.test(e.key)) pressPinDigit(e.key);
+                else if (e.key === 'Backspace') backspacePinDigit();
+            }
         });
+
+        Object.assign(window, {
+            toggleDarkMode,
+            navigateToHome,
+            pasteEntryMessageText,
+            copySavedEntryMessage,
+            openChangePinModal,
+            closeChangePinModal,
+            handleSaveNewPin,
+            openEditListModal,
+            closeEditListModal,
+            toggleEditBudgetField,
+            handleUpdateList,
+            handleLockButtonClick,
+            closePinModal,
+            handlePinBackdropClick,
+            pressPinDigit,
+            clearPinInput,
+            backspacePinDigit,
+            handleListSearch,
+            clearListSearch,
+            setListFilter,
+            openCreateModal,
+            closeCreateModal,
+            toggleBudgetField,
+            handleCreateList,
+            restoreSampleData,
+            openListDetail,
+            handleAddEntry,
+            handleEntriesSearch,
+            clearEntriesSearch,
+            openResetConfirm,
+            closeResetConfirm,
+            confirmResetList,
+            openDeleteConfirm,
+            closeDeleteConfirm,
+            confirmDeleteList,
+            openClearAllModal,
+            closeClearAllModal,
+            confirmClearAllData,
+            openEditEntryModal,
+            closeEditEntryModal,
+            handleUpdateEntry,
+            handleDeleteEntry
+        });
+
+        function bootApp() {
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (!hasCloudThemePreference) {
+                applyDarkModeState(prefersDark);
+            }
+            const entryDateEl = document.getElementById('entryDate');
+            if (entryDateEl && !entryDateEl.value) {
+                entryDateEl.value = getTodayDateInputValue();
+            }
+            syncEditModeUI();
+            renderListsView();
+            DataService.startRealtimeSync();
+        }
+
+        if (document.readyState === 'loading') {
+            window.addEventListener('DOMContentLoaded', bootApp);
+        } else {
+            bootApp();
+        }
     </script>
 </body>
 </html>
